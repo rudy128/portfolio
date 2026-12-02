@@ -1,0 +1,185 @@
+---
+interface WeeklyPoint {
+  start: string;
+  end: string;
+  count: number;
+}
+
+interface DayCell {
+  date: string;
+  count: number;
+  level: number;
+}
+
+interface ContributionsData {
+  totalContributions: number;
+  activeDays: number;
+  longestStreak: number;
+  peakDay: { date: string; count: number };
+  startDate: string;
+  endDate: string;
+  weekly: WeeklyPoint[];
+  days: DayCell[];
+}
+
+interface Props {
+  data: ContributionsData;
+}
+
+const { data } = Astro.props;
+
+const X_MIN = 8;
+const X_MAX = 542;
+const Y_BOTTOM = 136;
+const Y_TOP = 58;
+
+let running = 0;
+const cumulativePoints = data.weekly.map((w, i) => {
+  running += w.count;
+  const xRatio = i / Math.max(1, data.weekly.length - 1);
+  const yRatio = running / Math.max(1, data.totalContributions);
+  return {
+    start: w.start,
+    end: w.end,
+    weekly: w.count,
+    cumulative: running,
+    x: Number((X_MIN + xRatio * (X_MAX - X_MIN)).toFixed(2)),
+    y: Number((Y_BOTTOM - yRatio * (Y_BOTTOM - Y_TOP)).toFixed(2)),
+  };
+});
+
+const maxWeekly = Math.max(1, ...data.weekly.map((w) => w.count));
+const weeklyPoints = data.weekly.map((w, i) => {
+  const xRatio = i / Math.max(1, data.weekly.length - 1);
+  const yRatio = w.count / maxWeekly;
+  return {
+    start: w.start,
+    end: w.end,
+    weekly: w.count,
+    cumulative: cumulativePoints[i].cumulative,
+    x: Number((X_MIN + xRatio * (X_MAX - X_MIN)).toFixed(2)),
+    y: Number((Y_BOTTOM - yRatio * (Y_BOTTOM - Y_TOP)).toFixed(2)),
+  };
+});
+
+function buildPath(pts: { x: number; y: number }[]) {
+  if (pts.length < 2) return { line: '', area: '' };
+  let d = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 0; i < pts.length - 1; i += 1) {
+    const curr = pts[i];
+    const next = pts[i + 1];
+    const midX = Number(((curr.x + next.x) / 2).toFixed(2));
+    const midY = Number(((curr.y + next.y) / 2).toFixed(2));
+    d += ` Q ${curr.x} ${curr.y} ${midX} ${midY}`;
+  }
+  const last = pts[pts.length - 1];
+  d += ` T ${last.x} ${last.y}`;
+  return {
+    line: d,
+    area: `${d} L ${last.x} ${Y_BOTTOM} L ${pts[0].x} ${Y_BOTTOM} Z`,
+  };
+}
+
+const cumulativeSvg = buildPath(cumulativePoints);
+const weeklySvg = buildPath(weeklyPoints);
+
+const fmtShort = (iso: string) =>
+  new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(
+    new Date(`${iso}T00:00:00Z`)
+  );
+---
+
+<div
+  class="commit-graph"
+  data-velocity-graph=""
+  data-cumulative={JSON.stringify(cumulativePoints)}
+  data-weekly={JSON.stringify(weeklyPoints)}
+  data-cumulative-line={cumulativeSvg.line}
+  data-cumulative-area={cumulativeSvg.area}
+  data-weekly-line={weeklySvg.line}
+  data-weekly-area={weeklySvg.area}
+>
+  <div class="commit-graph__frame">
+    <div class="commit-graph__meta">
+      <p class="commit-graph__repo">github.com/rudy128</p>
+      <p class="commit-graph__subtle">
+        {data.totalContributions.toLocaleString()} contributions · {data.activeDays} active days
+      </p>
+      <p class="commit-graph__subtle">
+        Longest streak: {data.longestStreak} days · Peak: {data.peakDay.count}/day
+      </p>
+    </div>
+
+    <div class="commit-graph__controls" role="group" aria-label="Graph mode">
+      <button type="button" class="graph-mode-btn is-active" data-velocity-mode="cumulative">
+        Cumulative
+      </button>
+      <button type="button" class="graph-mode-btn" data-velocity-mode="weekly">
+        Weekly
+      </button>
+    </div>
+
+    <svg
+      class="commit-graph__svg"
+      viewBox="0 0 560 160"
+      aria-label="12-month GitHub contribution velocity graph"
+      role="img"
+    >
+      <defs>
+        <linearGradient id="stroke-velocity" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#a78bfa"></stop>
+          <stop offset="45%" stop-color="#7dd3fc"></stop>
+          <stop offset="100%" stop-color="#34d399"></stop>
+        </linearGradient>
+        <linearGradient id="fill-velocity" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="rgba(125, 211, 252, 0.28)"></stop>
+          <stop offset="100%" stop-color="rgba(125, 211, 252, 0)"></stop>
+        </linearGradient>
+      </defs>
+
+      <path data-velocity-area-path="" d={cumulativeSvg.area} fill="url(#fill-velocity)"></path>
+      <path
+        data-velocity-line-path=""
+        d={cumulativeSvg.line}
+        fill="none"
+        stroke="url(#stroke-velocity)"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <line class="commit-graph__focus-line" x1="0" x2="0" y1="54" y2="136"></line>
+      <circle class="commit-graph__focus-dot" cx="0" cy="0" r="5"></circle>
+      <rect class="commit-graph__hitbox" x="8" y="48" width="534" height="92"></rect>
+    </svg>
+
+    <div class="commit-graph__tooltip" hidden>
+      <p class="commit-graph__tooltip-date"></p>
+      <p class="commit-graph__tooltip-message"></p>
+      <p class="commit-graph__tooltip-meta"></p>
+    </div>
+  </div>
+
+  <div class="commit-graph__legend">
+    <span>{fmtShort(data.startDate)}</span>
+    <span>{data.totalContributions.toLocaleString()} contributions</span>
+    <span>{fmtShort(data.endDate)}</span>
+  </div>
+
+  <div class="heatmap-wrap">
+    <div class="heatmap-header">
+      <span class="commit-graph__repo">Daily cadence</span>
+      <span class="commit-graph__subtle">
+        52 weeks · hover cells for daily count
+      </span>
+    </div>
+    <div class="heatmap-grid" role="img" aria-label="52-week GitHub contribution heatmap">
+      {data.days.map((d) => (
+        <span
+          class="heatmap-cell"
+          data-level={d.level}
+          title={`${d.date}: ${d.count} contribution${d.count === 1 ? '' : 's'}`}
+        ></span>
+      ))}
+    </div>
+  </div>
+</div>

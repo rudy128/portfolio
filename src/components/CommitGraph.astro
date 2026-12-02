@@ -1,0 +1,124 @@
+---
+export interface CommitPoint {
+  date: string;
+  commits: number;
+  message: string;
+  sha: string;
+  ts: number;
+  x: number;
+  y: number;
+}
+
+export interface RepoGraphData {
+  repo: string;
+  totalCommits: number;
+  origin: string;
+  lastUpdated: string;
+  startLabel: string;
+  endLabel: string;
+  points: CommitPoint[];
+}
+
+interface Props {
+  graphId: string;
+  data: RepoGraphData;
+}
+
+const { graphId, data } = Astro.props;
+
+function buildSmoothCurve(points: CommitPoint[]): { linePath: string; areaPath: string } {
+  const BASELINE_Y = 134;
+  if (points.length === 0) {
+    return { linePath: 'M 8 134 L 542 134', areaPath: 'M 8 134 L 542 134 Z' };
+  }
+  if (points.length === 1) {
+    const p = points[0];
+    const linePath = `M 8 ${BASELINE_Y} Q 275 ${BASELINE_Y} ${p.x} ${p.y}`;
+    const areaPath = `${linePath} L ${p.x} ${BASELINE_Y} L 8 ${BASELINE_Y} Z`;
+    return { linePath, areaPath };
+  }
+  if (points.length === 2) {
+    const [a, b] = points;
+    const midX = Number(((a.x + b.x) / 2).toFixed(2));
+    const linePath = `M ${a.x} ${a.y} Q ${midX} ${a.y} ${b.x} ${b.y}`;
+    const areaPath = `${linePath} L ${b.x} ${BASELINE_Y} L ${a.x} ${BASELINE_Y} Z`;
+    return { linePath, areaPath };
+  }
+
+  let d = `M ${points[0].x} ${points[0].y}`;
+  for (let i = 0; i < points.length - 1; i += 1) {
+    const curr = points[i];
+    const next = points[i + 1];
+    const midX = Number(((curr.x + next.x) / 2).toFixed(2));
+    const midY = Number(((curr.y + next.y) / 2).toFixed(2));
+    d += ` Q ${curr.x} ${curr.y} ${midX} ${midY}`;
+  }
+  const last = points[points.length - 1];
+  d += ` T ${last.x} ${last.y}`;
+
+  const areaPath = `${d} L ${last.x} ${BASELINE_Y} L ${points[0].x} ${BASELINE_Y} Z`;
+  return { linePath: d, areaPath };
+}
+
+const { linePath, areaPath } = buildSmoothCurve(data.points);
+const commitLabel = data.totalCommits === 1 ? '1 commit' : `${data.totalCommits} commits`;
+---
+
+<div
+  class="commit-graph"
+  data-commit-graph=""
+  data-graph-id={graphId}
+  data-points={JSON.stringify(data.points)}
+>
+  <div class="commit-graph__frame">
+    <div class="commit-graph__meta">
+      <p class="commit-graph__repo">{data.repo}</p>
+      <p class="commit-graph__subtle">Origin: {data.origin}</p>
+      <p class="commit-graph__subtle">Last Updated: {data.lastUpdated}</p>
+    </div>
+
+    <svg
+      class="commit-graph__svg"
+      viewBox="0 0 560 160"
+      aria-label={`Commit activity graph for ${data.repo}`}
+      role="img"
+    >
+      <defs>
+        <linearGradient id={`stroke-${graphId}`} x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#a78bfa"></stop>
+          <stop offset="45%" stop-color="#7dd3fc"></stop>
+          <stop offset="100%" stop-color="#34d399"></stop>
+        </linearGradient>
+        <linearGradient id={`fill-${graphId}`} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="rgba(125, 211, 252, 0.28)"></stop>
+          <stop offset="100%" stop-color="rgba(125, 211, 252, 0)"></stop>
+        </linearGradient>
+      </defs>
+
+      <path d={areaPath} fill={`url(#fill-${graphId})`}></path>
+      <path
+        d={linePath}
+        fill="none"
+        stroke={`url(#stroke-${graphId})`}
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <line class="commit-graph__focus-line" x1="0" x2="0" y1="54" y2="134"></line>
+      <circle class="commit-graph__focus-dot" cx="0" cy="0" r="5"></circle>
+      <rect class="commit-graph__hitbox" x="8" y="48" width="534" height="92"></rect>
+    </svg>
+
+    <div class="commit-graph__tooltip" hidden>
+      <p class="commit-graph__tooltip-date"></p>
+      <p class="commit-graph__tooltip-message"></p>
+      <p class="commit-graph__tooltip-meta"></p>
+    </div>
+  </div>
+
+  <div class="commit-graph__legend">
+    <span>{data.startLabel}</span>
+    <span>{commitLabel}</span>
+    <span>{data.endLabel}</span>
+  </div>
+</div>

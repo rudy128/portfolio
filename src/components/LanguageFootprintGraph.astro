@@ -1,0 +1,112 @@
+---
+interface LanguageItem {
+  name: string;
+  repos: number;
+  percent: number;
+}
+
+interface MonthItem {
+  month: string;
+  label: string;
+  count: number;
+}
+
+interface Props {
+  footprint: {
+    publicRepos: number;
+    originalRepos: number;
+    languages: LanguageItem[];
+  };
+  months: MonthItem[];
+}
+
+const { footprint, months } = Astro.props;
+const visibleMonths = months.filter((m) => m.count > 0).slice(-12);
+const maxMonth = Math.max(1, ...visibleMonths.map((m) => m.count));
+
+const BAR_W = 540 / Math.max(1, visibleMonths.length);
+const CHART_TOP = 56;
+const CHART_BOTTOM = 132;
+const bars = visibleMonths.map((m, idx) => {
+  const h = Math.max(4, Math.round((m.count / maxMonth) * (CHART_BOTTOM - CHART_TOP)));
+  const x = Number((10 + idx * BAR_W + BAR_W * 0.22).toFixed(2));
+  const width = Number((BAR_W * 0.56).toFixed(2));
+  const y = CHART_BOTTOM - h;
+  return { ...m, x, y, width, h };
+});
+---
+
+<div class="commit-graph">
+  <div class="commit-graph__frame" data-monthly-graph="" data-bars={JSON.stringify(bars)}>
+    <div class="commit-graph__meta">
+      <p class="commit-graph__repo">Monthly shipping rhythm</p>
+      <p class="commit-graph__subtle">Contributions per calendar month</p>
+    </div>
+
+    <svg
+      class="commit-graph__svg"
+      viewBox="0 0 560 160"
+      aria-label="Monthly GitHub contributions bar chart"
+      role="img"
+    >
+      <defs>
+        <linearGradient id="bar-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#34d399" stop-opacity="0.85"></stop>
+          <stop offset="55%" stop-color="#7dd3fc" stop-opacity="0.72"></stop>
+          <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.5"></stop>
+        </linearGradient>
+      </defs>
+
+      {bars.map((b) => (
+        <g>
+          <rect
+            x={b.x}
+            y={b.y}
+            width={b.width}
+            height={b.h}
+            rx="4"
+            fill="url(#bar-grad)"
+          ></rect>
+          <text
+            x={b.x + b.width / 2}
+            y="147"
+            text-anchor="middle"
+            font-size="9.5"
+            fill="#6c665e"
+          >
+            {b.label.split(' ')[0]}
+          </text>
+        </g>
+      ))}
+
+      <line class="commit-graph__focus-line" x1="0" x2="0" y1="50" y2="132"></line>
+      <circle class="commit-graph__focus-dot" cx="0" cy="0" r="4.5"></circle>
+      <rect class="commit-graph__hitbox" x="8" y="46" width="544" height="90"></rect>
+    </svg>
+
+    <div class="commit-graph__tooltip" hidden>
+      <p class="commit-graph__tooltip-date"></p>
+      <p class="commit-graph__tooltip-message"></p>
+      <p class="commit-graph__tooltip-meta"></p>
+    </div>
+  </div>
+
+  <div class="bar-card" style="margin-top: 0.9rem;">
+    <p class="commit-graph__repo">Primary languages</p>
+    <p class="commit-graph__subtle">
+      Across {footprint.originalRepos} original public repos, {footprint.publicRepos} total public
+    </p>
+
+    <div class="lang-list">
+      {footprint.languages.map((lang) => (
+        <div class="lang-row">
+          <span class="lang-name">{lang.name}</span>
+          <div class="lang-track" aria-hidden="true">
+            <div class="lang-fill" style={`width: ${Math.max(4, lang.percent)}%`}></div>
+          </div>
+          <span class="lang-pct">{lang.percent}%</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
