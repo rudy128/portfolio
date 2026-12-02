@@ -54,13 +54,13 @@ export const CATEGORIES: CategoryGroup[] = [
         ],
         status: 'Shipped · 100 free-tier, 8 enterprise',
         tags: ['Go', 'Python', 'PostgreSQL', 'ChromaDB', 'DeepSeek', 'WorkOS', 'Cloud Run Jobs'],
-        related: 'Next.js DNS Rebinding PoC, IndieRise',
+        related: 'Next.js DNS Rebinding PoC, IndieRay',
         links: [{ label: 'Website', href: 'https://cefense.com' }],
         graphRepo: 'cefense',
       },
       {
-        id: 'indierise',
-        title: 'IndieRise',
+        id: 'indieray',
+        title: 'IndieRay',
         kind: 'AI media infrastructure',
         blurb:
           'Backend and AI generation pipelines powering an image and video generation platform at 3.5M+ weekly API write requests.',
@@ -103,7 +103,7 @@ export const CATEGORIES: CategoryGroup[] = [
         ],
         status: 'Shipped',
         tags: ['React', 'Express', 'FFmpeg', 'Redis', 'WebSockets'],
-        related: 'Realtime Chat Hub, IndieRise',
+        related: 'Realtime Chat Hub, IndieRay',
         links: [
           { label: 'Live App', href: 'https://adaptive-streaming-platform.vercel.app' },
           { label: 'GitHub', href: 'https://github.com/rudy128/adaptive-streaming-platform' },
@@ -281,7 +281,7 @@ export const CATEGORIES: CategoryGroup[] = [
         ],
         status: 'Current · Chennai, India',
         tags: ['TypeScript', 'Bun', 'FAL', 'WorkOS', 'Polars', 'AWS', 'Docker'],
-        related: 'IndieRise',
+        related: 'IndieRay',
         links: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/pratham-kamthan/' }],
       },
       {
