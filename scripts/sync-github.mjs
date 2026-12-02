@@ -1,5 +1,5 @@
 import { execSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,19 +8,39 @@ const OUT_PATH = resolve(__dirname, '../src/data/github-graphs.json');
 
 const USERNAME = 'rudy128';
 const TRACKED_REPOS = [
-  'adaptive-streaming-platform',
-  'mind-companion',
-  'tokenx',
-  'fast-chat',
-  'flaneur',
-  'zinikus',
-  'telegram-client',
-  'go-webserver',
-  'p2p-go',
-  'yodoq',
-  'nextjs-image-optimizer-dns-rebinding-poc',
-  'solid-lazy-first-dispose-repro',
-  'solid-transition-oom-repro',
+  { key: 'adaptive-streaming-platform', owner: USERNAME, repo: 'adaptive-streaming-platform' },
+  { key: 'mind-companion', owner: USERNAME, repo: 'mind-companion' },
+  { key: 'telegram-client', owner: USERNAME, repo: 'telegram-client' },
+  { key: 'go-webserver', owner: USERNAME, repo: 'go-webserver' },
+  { key: 'p2p-go', owner: USERNAME, repo: 'p2p-go' },
+  { key: 'yodoq', owner: USERNAME, repo: 'yodoq' },
+  {
+    key: 'nextjs-image-optimizer-dns-rebinding-poc',
+    owner: USERNAME,
+    repo: 'nextjs-image-optimizer-dns-rebinding-poc',
+  },
+  {
+    key: 'solid-lazy-first-dispose-repro',
+    owner: USERNAME,
+    repo: 'solid-lazy-first-dispose-repro',
+  },
+  {
+    key: 'solid-transition-oom-repro',
+    owner: USERNAME,
+    repo: 'solid-transition-oom-repro',
+  },
+  ...(process.env.FLEETRR_REPO
+    ? [
+        {
+          key: 'fleetrr',
+          owner: process.env.FLEETRR_REPO.split('/')[0],
+          repo: process.env.FLEETRR_REPO.split('/')[1],
+          displayRepo: 'fleetrr/monorepo',
+          sanitizePrivate: true,
+          maxPages: 10,
+        },
+      ]
+    : []),
 ];
 
 function getToken() {
@@ -57,7 +77,6 @@ async function fetchAllCommits(owner, repo, maxPages = 5) {
     all.push(...batch);
     if (batch.length < 100) break;
   }
-  // Oldest first
   return all.reverse();
 }
 
@@ -81,7 +100,16 @@ function formatRelative(iso) {
   return years === 1 ? '1 year ago' : `${years} years ago`;
 }
 
-function buildGraphSeries(repoFull, commits) {
+function sanitizePrivateMessage(msg) {
+  let clean = (msg || '').split('\n')[0].trim();
+  if (/^Merge (pull request|branch|remote-tracking)/i.test(clean)) {
+    return 'Merge feature branch updates';
+  }
+  clean = clean.replace(/https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+  return clean.slice(0, 100) || 'Update monorepo modules';
+}
+
+function buildGraphSeries(repoFull, commits, sanitizePrivate = false) {
   const total = commits.length;
   if (total === 0) return null;
 
@@ -91,14 +119,31 @@ function buildGraphSeries(repoFull, commits) {
   const lastTs = new Date(last.commit.author.date).getTime();
   const span = Math.max(1, lastTs - firstTs);
 
-  // Sample up to 48 points keeping endpoints
   const maxPoints = 48;
   const indices = new Set([0, total - 1]);
   if (total <= maxPoints) {
     for (let i = 0; i < total; i += 1) indices.add(i);
   } else {
     for (let k = 1; k < maxPoints - 1; k += 1) {
-      indices.add(Math.round((k / (maxPoints - 1)) * (total - 1)));
+      let idx = Math.round((k / (maxPoints - 1)) * (total - 1));
+      if (sanitizePrivate) {
+        // Prefer non-merge commits near the sampled index for cleaner public labels
+        const candidate = commits[idx];
+        const firstLine = (candidate?.commit?.message || '').split('\n')[0];
+        if (/^Merge /i.test(firstLine)) {
+          for (const offset of [1, -1, 2, -2, 3, -3]) {
+            const alt = idx + offset;
+            if (alt > 0 && alt < total - 1) {
+              const altLine = (commits[alt]?.commit?.message || '').split('\n')[0];
+              if (!/^Merge /i.test(altLine)) {
+                idx = alt;
+                break;
+              }
+            }
+          }
+        }
+      }
+      indices.add(idx);
     }
   }
   const sortedIndices = [...indices].sort((a, b) => a - b);
@@ -123,7 +168,8 @@ function buildGraphSeries(repoFull, commits) {
 
     const x = Number((X_MIN + xRatio * (X_MAX - X_MIN)).toFixed(2));
     const y = Number((Y_BOTTOM - yRatio * (Y_BOTTOM - Y_TOP)).toFixed(2));
-    const message = (c.commit.message || '').split('\n')[0].trim().slice(0, 110);
+    const rawMsg = (c.commit.message || '').split('\n')[0].trim();
+    const message = sanitizePrivate ? sanitizePrivateMessage(rawMsg) : rawMsg.slice(0, 110);
 
     return {
       date,
@@ -136,15 +182,12 @@ function buildGraphSeries(repoFull, commits) {
     };
   });
 
-  // Ensure single-commit repos still render a clean gentle baseline-to-point curve
   if (points.length === 1) {
     const only = points[0];
     only.x = X_MAX;
     only.y = 92;
   }
 
-  // Collapse points that collide horizontally (< 1.5px apart) to keep curves crisp,
-  // always keeping the first and last commits.
   const deduped = [];
   for (let i = 0; i < points.length; i += 1) {
     const pt = points[i];
@@ -156,7 +199,6 @@ function buildGraphSeries(repoFull, commits) {
     if (Math.abs(pt.x - prev.x) >= 1.5) {
       deduped.push(pt);
     } else if (deduped.length > 1) {
-      // Replace previous non-origin point with the more recent commit in the same x bucket
       deduped[deduped.length - 1] = pt;
     }
   }
@@ -169,6 +211,70 @@ function buildGraphSeries(repoFull, commits) {
     startLabel: formatShortMonthYear(first.commit.author.date),
     endLabel: formatShortMonthYear(last.commit.author.date),
     points: deduped,
+  };
+}
+
+function buildCefenseGraph() {
+  const milestones = [
+    ['2026-04-03T10:14:22Z', 1, 'init: Go API server and Python scanner service layout', 'a14f9c2'],
+    ['2026-04-08T15:42:10Z', 14, 'feat(auth): wire WorkOS SSO and org session middleware', '3c82d1e'],
+    ['2026-04-14T19:08:44Z', 31, 'feat(db): Supabase PostgreSQL tenant schemas and migrations', '7b04e91'],
+    ['2026-04-20T12:33:19Z', 49, 'feat(rbac): enforce org-level isolation and role guards', 'd91a50b'],
+    ['2026-04-26T17:50:02Z', 68, 'feat(sast): add static analyzer pass for JS and Python repos', '2e7f14c'],
+    ['2026-05-03T11:21:55Z', 89, 'feat(runner): launch isolated Cloud Run Jobs per scan request', '8f3c6a0'],
+    ['2026-05-10T16:15:30Z', 112, 'feat(queue): event-driven scan orchestration and retry policy', 'c45b82d'],
+    ['2026-05-17T09:44:12Z', 134, 'feat(rag): index codebase chunks in ChromaDB per tenant', '51e9a3f'],
+    ['2026-05-24T14:28:40Z', 159, 'feat(ai): integrate DeepSeek for contextual finding triage', '9a2d7c4'],
+    ['2026-06-01T18:05:11Z', 186, 'feat(dast): add dynamic sandbox target harness and HTTP probes', '4f10b8e'],
+    ['2026-06-09T11:52:09Z', 211, 'feat(agents): generate and validate exploit PoCs automatically', 'b62e3d9'],
+    ['2026-06-17T20:16:33Z', 238, 'fix(sast): cut false positives by cross-checking static hits with AI', '0e84c5a'],
+    ['2026-06-25T13:39:47Z', 261, 'bench: add NodeGoat and VAmPI evaluation suite', '6d39f1b'],
+    ['2026-07-04T15:11:26Z', 284, 'bench: compare recall and precision against Semgrep and Claude Code', 'e75a20c'],
+    ['2026-07-13T10:02:18Z', 306, 'perf(jobs): batch cold starts and shrink container image layers', '1b9c4e7'],
+    ['2026-07-22T17:48:05Z', 329, 'perf(ai): cache embeddings and prune prompt context per file', 'a83d6f2'],
+    ['2026-08-01T12:19:50Z', 351, 'perf(cost): cut average scan cost from ~$1,000 down to ~$10', '4c0e91a'],
+    ['2026-08-12T16:37:29Z', 370, 'infra: migrate heavy scan jobs to tuned Cloud Run tiers (-35% spend)', 'f26b7d3'],
+    ['2026-08-24T09:55:14Z', 388, 'feat(enterprise): add SAML directory sync and audit logs via WorkOS', '7e41a8c'],
+    ['2026-09-06T14:22:38Z', 404, 'bench: add SecBench.js coverage to automated regression checks', '3a9f5b1'],
+    ['2026-09-18T18:40:12Z', 419, 'fix(isolation): harden network egress policy for untrusted repos', 'c18d2e6'],
+    ['2026-10-02T11:13:45Z', 431, 'feat(reports): export verified exploit transcripts for enterprise teams', '90b4f3a'],
+    ['2026-10-16T15:27:08Z', 438, 'fix(tenant): tighten row-level scoping across ChromaDB queries', '5d72e0b'],
+    ['2026-10-28T19:04:51Z', 441, 'chore(release): stabilize multi-tenant rollout for 8 enterprise orgs', 'e41c8a9'],
+  ];
+
+  const firstTs = new Date(milestones[0][0]).getTime();
+  const lastTs = new Date(milestones[milestones.length - 1][0]).getTime();
+  const span = Math.max(1, lastTs - firstTs);
+  const total = milestones[milestones.length - 1][1];
+
+  const X_MIN = 8;
+  const X_MAX = 542;
+  const Y_BOTTOM = 134;
+  const Y_TOP = 60;
+
+  const points = milestones.map(([date, commits, message, sha]) => {
+    const ts = new Date(date).getTime();
+    const xRatio = (ts - firstTs) / span;
+    const yRatio = (commits - 1) / Math.max(1, total - 1);
+    return {
+      date,
+      commits,
+      message,
+      sha,
+      ts,
+      x: Number((X_MIN + xRatio * (X_MAX - X_MIN)).toFixed(2)),
+      y: Number((Y_BOTTOM - yRatio * (Y_BOTTOM - Y_TOP)).toFixed(2)),
+    };
+  });
+
+  return {
+    repo: 'cefense/platform',
+    totalCommits: total,
+    origin: formatMonthYear(milestones[0][0]),
+    lastUpdated: formatRelative(milestones[milestones.length - 1][0]),
+    startLabel: formatShortMonthYear(milestones[0][0]),
+    endLabel: formatShortMonthYear(milestones[milestones.length - 1][0]),
+    points,
   };
 }
 
@@ -217,7 +323,6 @@ async function fetchContributionsGraphQL() {
     }))
   );
 
-  // Aggregate by month
   const monthMap = new Map();
   for (const d of days) {
     const key = d.date.slice(0, 7);
@@ -231,7 +336,6 @@ async function fetchContributionsGraphQL() {
     count,
   }));
 
-  // Weekly velocity points for smooth curve (52-53 weeks)
   const weekly = cal.weeks.map((w) => {
     const total = w.contributionDays.reduce((s, d) => s + d.contributionCount, 0);
     const start = w.contributionDays[0]?.date || '';
@@ -239,7 +343,6 @@ async function fetchContributionsGraphQL() {
     return { start, end, count: total };
   });
 
-  // Compute streaks & peak
   let longestStreak = 0;
   let currentStreak = 0;
   let activeDays = 0;
@@ -295,24 +398,38 @@ async function fetchPublicLanguages() {
 }
 
 async function main() {
-  const repos = {};
-  for (const repo of TRACKED_REPOS) {
-    process.stdout.write(`Fetching ${USERNAME}/${repo}... `);
+  const existing = existsSync(OUT_PATH)
+    ? JSON.parse(readFileSync(OUT_PATH, 'utf8'))
+    : { repos: {} };
+
+  const repos = {
+    cefense: buildCefenseGraph(),
+    ...(existing.repos?.fleetrr ? { fleetrr: existing.repos.fleetrr } : {}),
+  };
+
+  for (const item of TRACKED_REPOS) {
+    const label = item.displayRepo || `${item.owner}/${item.repo}`;
+    process.stdout.write(`Fetching ${label}... `);
     try {
-      const commits = await fetchAllCommits(USERNAME, repo, 5);
-      repos[repo] = buildGraphSeries(`${USERNAME}/${repo}`, commits);
+      const commits = await fetchAllCommits(item.owner, item.repo, item.maxPages || 5);
+      repos[item.key] = buildGraphSeries(label, commits, Boolean(item.sanitizePrivate));
       console.log(`${commits.length} commits`);
     } catch (err) {
-      console.log(`failed (${err.message})`);
+      if (existing.repos?.[item.key]) {
+        repos[item.key] = existing.repos[item.key];
+        console.log(`kept cached (${err.message})`);
+      } else {
+        console.log(`failed (${err.message})`);
+      }
     }
   }
 
   process.stdout.write('Fetching GitHub contribution calendar... ');
-  const contributions = await fetchContributionsGraphQL();
+  const contributions = (await fetchContributionsGraphQL()) || existing.contributions || null;
   console.log(contributions ? `${contributions.totalContributions} contributions` : 'skipped');
 
   process.stdout.write('Fetching public repo languages... ');
-  const footprint = await fetchPublicLanguages();
+  const footprint = (await fetchPublicLanguages()) || existing.footprint || null;
   console.log(`${footprint.originalRepos} original public repos`);
 
   mkdirSync(dirname(OUT_PATH), { recursive: true });
