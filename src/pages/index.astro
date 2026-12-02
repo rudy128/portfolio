@@ -26,13 +26,24 @@ const defaultEntry = defaultCategory.entries[0];
     <meta property="og:description" content={PROFILE.about} />
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#fcfbf8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/jpeg" href={PROFILE.mascot} />
   </head>
   <body>
     <div class="page-shell">
       <header class="site-header">
-        <a class="site-title" href="/">{PROFILE.name}</a>
-        <p class="site-role">{PROFILE.role}</p>
+        <a class="site-identity" href="/">
+          <img
+            class="site-mascot"
+            src={PROFILE.mascot}
+            alt={`${PROFILE.name} mascot`}
+            width="42"
+            height="42"
+          />
+          <span class="site-identity__text">
+            <span class="site-title">{PROFILE.name}</span>
+            <span class="site-role">{PROFILE.role}</span>
+          </span>
+        </a>
       </header>
 
       <main>
