@@ -1,0 +1,838 @@
+---
+import '@fontsource-variable/manrope';
+import '../styles/global.css';
+import CommitGraph from '../components/CommitGraph.astro';
+import ContributionVelocityGraph from '../components/ContributionVelocityGraph.astro';
+import LanguageFootprintGraph from '../components/LanguageFootprintGraph.astro';
+import { CATEGORIES, PROFILE } from '../data/portfolio';
+import githubGraphs from '../data/github-graphs.json';
+
+const repoGraphs = githubGraphs.repos as Record<string, any>;
+const contributions = githubGraphs.contributions as any;
+const footprint = githubGraphs.footprint as any;
+
+const defaultCategory = CATEGORIES[0];
+const defaultEntry = defaultCategory.entries[0];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{PROFILE.name} | {PROFILE.role}</title>
+    <meta name="description" content={PROFILE.about} />
+    <meta property="og:title" content={`${PROFILE.name} | ${PROFILE.role}`} />
+    <meta property="og:description" content={PROFILE.about} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#fcfbf8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="site-title" href="/">{PROFILE.name}</a>
+        <p class="site-role">{PROFILE.role}</p>
+      </header>
+
+      <main>
+        <section class="about" aria-labelledby="about-heading">
+          <span class="section-label" id="about-heading">About</span>
+          <p>{PROFILE.about}</p>
+        </section>
+
+        <section class="filters" aria-label="Portfolio sections">
+          <nav class="filter-row" data-filter-row="" role="tablist" aria-label="Categories">
+            <span class="filter-indicator" data-filter-indicator="" aria-hidden="true"></span>
+            {CATEGORIES.map((category, index) => (
+              <button
+                type="button"
+                class:list={['filter-pill', index === 0 && 'is-active']}
+                data-category-trigger=""
+                data-category={category.id}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+              >
+                {category.label}
+              </button>
+            ))}
+          </nav>
+        </section>
+
+        <section class="browser" aria-label="Selected section details">
+          <aside class="timeline" aria-label="Entries">
+            {CATEGORIES.map((category, catIdx) => (
+              <div
+                class="timeline-list"
+                data-timeline-group={category.id}
+                hidden={catIdx !== 0}
+              >
+                <span class="timeline-glider" data-timeline-glider="" aria-hidden="true"></span>
+                {category.entries.map((entry, entryIdx) => {
+                  const isCurrent = catIdx === 0 && entryIdx === 0;
+                  return (
+                    <button
+                      type="button"
+                      class:list={['timeline-item', isCurrent && 'is-current']}
+                      data-entry-trigger=""
+                      data-category={category.id}
+                      data-target={entry.id}
+                      aria-current={isCurrent ? 'true' : 'false'}
+                    >
+                      <span class="timeline-item__dot" aria-hidden="true"></span>
+                      <span class="timeline-item__title">{entry.title}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </aside>
+
+          <div class="project-panels">
+            {CATEGORIES.map((category, catIdx) => (
+              <section
+                class:list={['project-group', catIdx === 0 && 'is-active']}
+                data-category-panel={category.id}
+                hidden={catIdx !== 0}
+              >
+                {category.entries.map((entry, entryIdx) => {
+                  const isActive = catIdx === 0 && entryIdx === 0;
+                  const repoData = entry.graphRepo ? repoGraphs[entry.graphRepo] : null;
+
+                  return (
+                    <article
+                      class:list={['project-entry', isActive && 'is-active']}
+                      id={entry.id}
+                      data-project-card=""
+                      data-category={category.id}
+                      data-project-title={entry.title}
+                      hidden={!isActive}
+                    >
+                      <span class="project-kind">{entry.kind}</span>
+                      <h2>{entry.title}</h2>
+                      <p class="project-blurb">{entry.blurb}</p>
+
+                      {entry.points && entry.points.length > 0 && (
+                        <ul class="project-points">
+                          {entry.points.map((point) => (
+                            <li>{point}</li>
+                          ))}
+                        </ul>
+                      )}
+
+                      <dl class="meta-list">
+                        <div class="meta-row">
+                          <dt>Status</dt>
+                          <dd>{entry.status}</dd>
+                        </div>
+
+                        <div class="meta-row">
+                          <dt>Tags</dt>
+                          <dd class="meta-tags">
+                            {entry.tags.map((tag) => (
+                              <span>{tag}</span>
+                            ))}
+                          </dd>
+                        </div>
+
+                        {entry.related && (
+                          <div class="meta-row">
+                            <dt>Related</dt>
+                            <dd>{entry.related}</dd>
+                          </div>
+                        )}
+
+                        {entry.links && entry.links.length > 0 && (
+                          <div class="meta-row">
+                            <dt>Links</dt>
+                            <dd class="meta-links">
+                              {entry.links.map((link) => (
+                                <a
+                                  href={link.href}
+                                  target={link.href.startsWith('mailto:') ? undefined : '_blank'}
+                                  rel={link.href.startsWith('mailto:') ? undefined : 'noreferrer'}
+                                >
+                                  {link.label}
+                                </a>
+                              ))}
+                            </dd>
+                          </div>
+                        )}
+
+                        {repoData && (
+                          <div class="meta-row meta-row--graph">
+                            <dt>Graph</dt>
+                            <dd>
+                              <CommitGraph graphId={entry.id} data={repoData} />
+                            </dd>
+                          </div>
+                        )}
+
+                        {entry.customGraph === 'velocity' && contributions && (
+                          <div class="meta-row meta-row--graph">
+                            <dt>Graph</dt>
+                            <dd>
+                              <ContributionVelocityGraph data={contributions} />
+                            </dd>
+                          </div>
+                        )}
+
+                        {entry.customGraph === 'languages' && footprint && contributions && (
+                          <div class="meta-row meta-row--graph">
+                            <dt>Graphs</dt>
+                            <dd>
+                              <LanguageFootprintGraph
+                                footprint={footprint}
+                                months={contributions.months}
+                              />
+                            </dd>
+                          </div>
+                        )}
+                      </dl>
+                    </article>
+                  );
+                })}
+              </section>
+            ))}
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script is:inline>
+      (() => {
+        const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const prefersReducedMotion = () => reduceMotionQuery.matches;
+
+        const filterRow = document.querySelector('[data-filter-row]');
+        const filterIndicator = document.querySelector('[data-filter-indicator]');
+        const panelsContainer = document.querySelector('.project-panels');
+        const categoryButtons = Array.from(document.querySelectorAll('[data-category-trigger]'));
+        const timelineGroups = Array.from(document.querySelectorAll('[data-timeline-group]'));
+        const categoryPanels = Array.from(document.querySelectorAll('[data-category-panel]'));
+        const entryButtons = Array.from(document.querySelectorAll('[data-entry-trigger]'));
+        const entryCards = Array.from(document.querySelectorAll('[data-project-card]'));
+
+        const categoryIndex = new Map(
+          categoryButtons.map((btn, i) => [btn.dataset.category, i])
+        );
+
+        const activeEntryByCategory = new Map();
+        for (const group of timelineGroups) {
+          const first = group.querySelector('[data-entry-trigger]');
+          if (first) activeEntryByCategory.set(group.dataset.timelineGroup, first.dataset.target);
+        }
+
+        let currentCategory = categoryButtons[0]?.dataset.category || 'projects';
+        let currentEntryId = activeEntryByCategory.get(currentCategory) || entryCards[0]?.id || '';
+        let activeAnimations = [];
+        let heightResetTimer = 0;
+
+        function positionFilterIndicator(instant = false) {
+          if (!filterRow || !filterIndicator) return;
+          const activeBtn = categoryButtons.find((b) => b.dataset.category === currentCategory);
+          if (!activeBtn) return;
+
+          if (instant) {
+            filterIndicator.style.transition = 'none';
+          }
+          filterIndicator.style.width = `${activeBtn.offsetWidth}px`;
+          filterIndicator.style.height = `${activeBtn.offsetHeight}px`;
+          filterIndicator.style.transform = `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`;
+
+          if (!filterIndicator.classList.contains('is-ready')) {
+            filterIndicator.classList.add('is-ready');
+            filterRow.classList.add('has-indicator');
+          }
+
+          if (instant) {
+            void filterIndicator.offsetWidth;
+            filterIndicator.style.transition = '';
+          }
+        }
+
+        function positionTimelineGlider(categoryId, entryId, instant = false) {
+          const group = timelineGroups.find((g) => g.dataset.timelineGroup === categoryId);
+          if (!group || group.hidden) return;
+          const glider = group.querySelector('[data-timeline-glider]');
+          const activeBtn = group.querySelector(`[data-entry-trigger][data-target="${entryId}"]`);
+          const dot = activeBtn?.querySelector('.timeline-item__dot');
+          if (!glider || !activeBtn || !dot) return;
+
+          const groupRect = group.getBoundingClientRect();
+          const dotRect = dot.getBoundingClientRect();
+          if (!dotRect.width && !dotRect.height) return;
+
+          const gliderRect = glider.getBoundingClientRect();
+          const x = dotRect.left - groupRect.left + (dotRect.width - gliderRect.width) / 2;
+          const y = dotRect.top - groupRect.top + (dotRect.height - gliderRect.height) / 2;
+
+          if (instant) {
+            glider.style.transition = 'none';
+          }
+          glider.style.left = `${x}px`;
+          glider.style.transform = `translate3d(0, ${y}px, 0)`;
+
+          if (!glider.classList.contains('is-ready')) {
+            glider.classList.add('is-ready');
+            group.classList.add('has-glider');
+          }
+
+          if (instant) {
+            void glider.offsetWidth;
+            glider.style.transition = '';
+          }
+        }
+
+        function flushPendingTransitions() {
+          if (heightResetTimer) {
+            clearTimeout(heightResetTimer);
+            heightResetTimer = 0;
+          }
+          for (const anim of activeAnimations) {
+            try {
+              anim.cancel();
+            } catch {}
+          }
+          activeAnimations = [];
+
+          categoryPanels.forEach((panel) => {
+            if (panel.classList.contains('is-exiting')) {
+              panel.classList.remove('is-exiting');
+              if (!panel.classList.contains('is-active')) panel.hidden = true;
+            }
+          });
+          entryCards.forEach((card) => {
+            if (card.classList.contains('is-exiting')) {
+              card.classList.remove('is-exiting');
+              if (!card.classList.contains('is-active')) card.hidden = true;
+            }
+          });
+          if (panelsContainer) {
+            panelsContainer.style.height = '';
+          }
+        }
+
+        function showEntry(categoryId, entryId, updateHash = false, animate = true) {
+          const sameCategory = categoryId === currentCategory;
+          const sameEntry = sameCategory && entryId === currentEntryId;
+          if (sameEntry && animate) return;
+
+          const prevCategory = currentCategory;
+          const prevEntryId = currentEntryId;
+
+          const oldPanel = categoryPanels.find((p) => p.dataset.categoryPanel === prevCategory);
+          const newPanel = categoryPanels.find((p) => p.dataset.categoryPanel === categoryId);
+          const oldCard = entryCards.find((c) => c.id === prevEntryId);
+          const newCard = entryCards.find((c) => c.id === entryId);
+          if (!newPanel || !newCard) return;
+
+          // Compute motion direction
+          let dir = 1;
+          if (!sameCategory) {
+            const fromIdx = categoryIndex.get(prevCategory) ?? 0;
+            const toIdx = categoryIndex.get(categoryId) ?? 0;
+            dir = toIdx >= fromIdx ? 1 : -1;
+          } else {
+            const catBtns = entryButtons.filter((b) => b.dataset.category === categoryId);
+            const fromIdx = catBtns.findIndex((b) => b.dataset.target === prevEntryId);
+            const toIdx = catBtns.findIndex((b) => b.dataset.target === entryId);
+            dir = toIdx >= fromIdx ? 1 : -1;
+          }
+
+          const shouldAnimate = animate && !prefersReducedMotion() && oldCard && oldCard !== newCard;
+
+          flushPendingTransitions();
+
+          const startHeight = shouldAnimate && panelsContainer ? panelsContainer.offsetHeight : 0;
+
+          currentCategory = categoryId;
+          currentEntryId = entryId;
+          activeEntryByCategory.set(categoryId, entryId);
+
+          // Update category buttons
+          categoryButtons.forEach((btn) => {
+            const active = btn.dataset.category === categoryId;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          positionFilterIndicator(!animate);
+
+          // Update timeline groups & animate incoming timeline when switching categories
+          timelineGroups.forEach((group) => {
+            const isTarget = group.dataset.timelineGroup === categoryId;
+            group.hidden = !isTarget;
+            if (isTarget && !sameCategory && shouldAnimate) {
+              const anim = group.animate(
+                [
+                  { opacity: 0, transform: `translate3d(${10 * dir}px, 0, 0)` },
+                  { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                ],
+                { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+              );
+              activeAnimations.push(anim);
+            }
+          });
+
+          entryButtons.forEach((btn) => {
+            if (btn.dataset.category !== categoryId) return;
+            const active = btn.dataset.target === entryId;
+            btn.classList.toggle('is-current', active);
+            btn.setAttribute('aria-current', active ? 'true' : 'false');
+          });
+          positionTimelineGlider(categoryId, entryId, !animate || !sameCategory);
+
+          if (!shouldAnimate) {
+            categoryPanels.forEach((panel) => {
+              const active = panel.dataset.categoryPanel === categoryId;
+              panel.classList.toggle('is-active', active);
+              panel.hidden = !active;
+            });
+            entryCards.forEach((card) => {
+              if (card.dataset.category !== categoryId) return;
+              const active = card.id === entryId;
+              card.classList.toggle('is-active', active);
+              card.hidden = !active;
+            });
+          } else {
+            // Lock height before swapping DOM flow so the panel resizes smoothly
+            if (panelsContainer) {
+              panelsContainer.style.height = `${startHeight}px`;
+            }
+
+            // Keep outgoing card visually pinned as an overlay while sliding off
+            if (oldPanel && oldPanel !== newPanel) {
+              oldPanel.classList.remove('is-active');
+              oldPanel.classList.add('is-exiting');
+              oldPanel.hidden = false;
+            }
+            oldCard.classList.remove('is-active');
+            oldCard.classList.add('is-exiting');
+            oldCard.hidden = false;
+
+            // Hide unrelated panels/cards and reveal incoming panel/card in normal flow
+            categoryPanels.forEach((panel) => {
+              if (panel === newPanel) {
+                panel.classList.add('is-active');
+                panel.hidden = false;
+              } else if (panel !== oldPanel) {
+                panel.classList.remove('is-active');
+                panel.hidden = true;
+              }
+            });
+
+            entryCards.forEach((card) => {
+              if (card.dataset.category !== categoryId) return;
+              if (card === newCard) {
+                card.classList.add('is-active');
+                card.hidden = false;
+              } else if (card !== oldCard) {
+                card.classList.remove('is-active');
+                card.hidden = true;
+              }
+            });
+
+            const endHeight = newCard.offsetHeight;
+            if (panelsContainer) {
+              void panelsContainer.offsetHeight;
+              panelsContainer.style.height = `${endHeight}px`;
+            }
+
+            const exitTransform = sameCategory
+              ? `translate3d(0, ${-14 * dir}px, 0)`
+              : `translate3d(${-20 * dir}px, 0, 0)`;
+            const enterTransform = sameCategory
+              ? `translate3d(0, ${14 * dir}px, 0)`
+              : `translate3d(${20 * dir}px, 0, 0)`;
+
+            const exitAnim = oldCard.animate(
+              [
+                { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                { opacity: 0, transform: exitTransform },
+              ],
+              { duration: 200, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }
+            );
+
+            const enterAnim = newCard.animate(
+              [
+                { opacity: 0, transform: enterTransform },
+                { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+              ],
+              { duration: 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            );
+
+            activeAnimations.push(exitAnim, enterAnim);
+
+            exitAnim.onfinish = () => {
+              oldCard.classList.remove('is-exiting');
+              oldCard.hidden = true;
+              exitAnim.cancel();
+              if (oldPanel && oldPanel !== newPanel) {
+                oldPanel.classList.remove('is-exiting');
+                oldPanel.hidden = true;
+              }
+            };
+
+            heightResetTimer = window.setTimeout(() => {
+              if (panelsContainer) panelsContainer.style.height = '';
+              heightResetTimer = 0;
+            }, 310);
+          }
+
+          if (updateHash && entryId) {
+            history.replaceState(null, '', `#${entryId}`);
+          }
+        }
+
+        categoryButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cat = btn.dataset.category;
+            const target = activeEntryByCategory.get(cat);
+            if (cat && target) showEntry(cat, target, true, true);
+          });
+        });
+
+        entryButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cat = btn.dataset.category;
+            const target = btn.dataset.target;
+            if (cat && target) showEntry(cat, target, true, true);
+          });
+        });
+
+        // Keyboard up/down navigation across active timeline
+        document.addEventListener('keydown', (event) => {
+          if (event.metaKey || event.ctrlKey || event.altKey) return;
+          if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+          const activeTag = document.activeElement?.tagName;
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+
+          const activeBtns = entryButtons.filter((b) => b.dataset.category === currentCategory);
+          if (activeBtns.length <= 1) return;
+          const idx = activeBtns.findIndex((b) => b.classList.contains('is-current'));
+          if (idx === -1) return;
+          const nextIdx =
+            event.key === 'ArrowDown'
+              ? (idx + 1) % activeBtns.length
+              : (idx - 1 + activeBtns.length) % activeBtns.length;
+          const nextBtn = activeBtns[nextIdx];
+          if (nextBtn?.dataset.target) {
+            event.preventDefault();
+            showEntry(currentCategory, nextBtn.dataset.target, true, true);
+          }
+        });
+
+        // Restore entry from URL hash on initial load (no motion on first paint)
+        const initialHash = window.location.hash.replace(/^#/, '');
+        if (initialHash) {
+          const matchingCard = entryCards.find((c) => c.id === initialHash);
+          if (matchingCard?.dataset.category) {
+            showEntry(matchingCard.dataset.category, matchingCard.id, false, false);
+          }
+        }
+
+        // Initialize indicators on load and keep synced on resize / font load
+        requestAnimationFrame(() => {
+          positionFilterIndicator(true);
+          positionTimelineGlider(currentCategory, currentEntryId, true);
+        });
+        document.fonts?.ready.then(() => {
+          positionFilterIndicator(true);
+          positionTimelineGlider(currentCategory, currentEntryId, true);
+        });
+        window.addEventListener('resize', () => {
+          positionFilterIndicator(true);
+          positionTimelineGlider(currentCategory, currentEntryId, true);
+        });
+
+        // Interactive commit graphs
+        const dateFmt = new Intl.DateTimeFormat('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+        });
+
+        document.querySelectorAll('[data-commit-graph]').forEach((root) => {
+          if (root.dataset.ready === 'true') return;
+          root.dataset.ready = 'true';
+          const points = JSON.parse(root.dataset.points || '[]');
+          if (!points.length) return;
+
+          const frame = root.querySelector('.commit-graph__frame');
+          const svg = root.querySelector('.commit-graph__svg');
+          const hitbox = root.querySelector('.commit-graph__hitbox');
+          const tooltip = root.querySelector('.commit-graph__tooltip');
+          const focusLine = root.querySelector('.commit-graph__focus-line');
+          const focusDot = root.querySelector('.commit-graph__focus-dot');
+          const elDate = root.querySelector('.commit-graph__tooltip-date');
+          const elMsg = root.querySelector('.commit-graph__tooltip-message');
+          const elMeta = root.querySelector('.commit-graph__tooltip-meta');
+
+          if (!frame || !svg || !hitbox || !tooltip || !focusLine || !focusDot) return;
+
+          let raf = 0;
+          const renderPoint = (pt) => {
+            tooltip.hidden = false;
+            elDate.textContent = dateFmt.format(new Date(pt.date));
+            elMsg.textContent = pt.message;
+            elMeta.textContent = `Commit #${pt.commits} • ${pt.sha}`;
+
+            focusLine.setAttribute('x1', pt.x);
+            focusLine.setAttribute('x2', pt.x);
+            focusDot.setAttribute('cx', pt.x);
+            focusDot.setAttribute('cy', pt.y);
+            focusLine.classList.add('is-visible');
+            focusDot.classList.add('is-visible');
+
+            const frameRect = frame.getBoundingClientRect();
+            const svgRect = svg.getBoundingClientRect();
+            const tipW = tooltip.offsetWidth || 220;
+            const px = (pt.x / 560) * svgRect.width;
+            const left = Math.min(Math.max(px - tipW / 2, 8), frameRect.width - tipW - 8);
+            tooltip.style.left = `${left}px`;
+            tooltip.style.top = '8px';
+          };
+
+          const handleMove = (event) => {
+            if (raf) cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(() => {
+              const svgRect = svg.getBoundingClientRect();
+              const xSvg = ((event.clientX - svgRect.left) / svgRect.width) * 560;
+              let nearest = points[0];
+              let best = Math.abs(points[0].x - xSvg);
+              for (let i = 1; i < points.length; i += 1) {
+                const dist = Math.abs(points[i].x - xSvg);
+                if (dist < best) {
+                  best = dist;
+                  nearest = points[i];
+                }
+              }
+              renderPoint(nearest);
+            });
+          };
+
+          hitbox.addEventListener('pointermove', handleMove);
+          hitbox.addEventListener('pointerenter', handleMove);
+          hitbox.addEventListener('pointerleave', () => {
+            tooltip.hidden = true;
+            focusLine.classList.remove('is-visible');
+            focusDot.classList.remove('is-visible');
+          });
+        });
+
+        // Interactive 52-week contribution velocity graph (Cumulative / Weekly toggle)
+        document.querySelectorAll('[data-velocity-graph]').forEach((root) => {
+          const datasets = {
+            cumulative: {
+              points: JSON.parse(root.dataset.cumulative || '[]'),
+              line: root.dataset.cumulativeLine || '',
+              area: root.dataset.cumulativeArea || '',
+            },
+            weekly: {
+              points: JSON.parse(root.dataset.weekly || '[]'),
+              line: root.dataset.weeklyLine || '',
+              area: root.dataset.weeklyArea || '',
+            },
+          };
+
+          let mode = 'cumulative';
+          const frame = root.querySelector('.commit-graph__frame');
+          const svg = root.querySelector('.commit-graph__svg');
+          const hitbox = root.querySelector('.commit-graph__hitbox');
+          const tooltip = root.querySelector('.commit-graph__tooltip');
+          const focusLine = root.querySelector('.commit-graph__focus-line');
+          const focusDot = root.querySelector('.commit-graph__focus-dot');
+          const linePath = root.querySelector('[data-velocity-line-path]');
+          const areaPath = root.querySelector('[data-velocity-area-path]');
+          const elDate = root.querySelector('.commit-graph__tooltip-date');
+          const elMsg = root.querySelector('.commit-graph__tooltip-message');
+          const elMeta = root.querySelector('.commit-graph__tooltip-meta');
+          const modeBtns = Array.from(root.querySelectorAll('[data-velocity-mode]'));
+
+          const shortDay = new Intl.DateTimeFormat('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+          });
+
+          const buildSmooth = (pts) => {
+            if (pts.length < 2) return { line: '', area: '' };
+            let d = `M ${pts[0].x} ${pts[0].y}`;
+            for (let i = 0; i < pts.length - 1; i += 1) {
+              const curr = pts[i];
+              const next = pts[i + 1];
+              const midX = ((curr.x + next.x) / 2).toFixed(2);
+              const midY = ((curr.y + next.y) / 2).toFixed(2);
+              d += ` Q ${curr.x} ${curr.y} ${midX} ${midY}`;
+            }
+            const last = pts[pts.length - 1];
+            d += ` T ${last.x} ${last.y}`;
+            return {
+              line: d,
+              area: `${d} L ${last.x} 136 L ${pts[0].x} 136 Z`,
+            };
+          };
+
+          let morphRaf = 0;
+          let renderedPoints = datasets.cumulative.points.map((p) => ({ x: p.x, y: p.y }));
+
+          modeBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const nextMode = btn.dataset.velocityMode;
+              if (!datasets[nextMode] || nextMode === mode) return;
+              mode = nextMode;
+              modeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+              tooltip.hidden = true;
+              focusLine.classList.remove('is-visible');
+              focusDot.classList.remove('is-visible');
+
+              const targetPoints = datasets[mode].points;
+              if (prefersReducedMotion() || renderedPoints.length !== targetPoints.length) {
+                renderedPoints = targetPoints.map((p) => ({ x: p.x, y: p.y }));
+                linePath.setAttribute('d', datasets[mode].line);
+                areaPath.setAttribute('d', datasets[mode].area);
+                return;
+              }
+
+              if (morphRaf) cancelAnimationFrame(morphRaf);
+              const startPoints = renderedPoints.map((p) => ({ x: p.x, y: p.y }));
+              const startTime = performance.now();
+              const duration = 340;
+
+              const step = (now) => {
+                const raw = Math.min(1, (now - startTime) / duration);
+                const eased = 1 - Math.pow(1 - raw, 3);
+                renderedPoints = startPoints.map((sp, i) => ({
+                  x: sp.x,
+                  y: Number((sp.y + (targetPoints[i].y - sp.y) * eased).toFixed(2)),
+                }));
+                const paths = buildSmooth(renderedPoints);
+                linePath.setAttribute('d', paths.line);
+                areaPath.setAttribute('d', paths.area);
+                if (raw < 1) {
+                  morphRaf = requestAnimationFrame(step);
+                } else {
+                  morphRaf = 0;
+                }
+              };
+              morphRaf = requestAnimationFrame(step);
+            });
+          });
+
+          let raf = 0;
+          const handleMove = (event) => {
+            if (raf) cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(() => {
+              const pts = datasets[mode].points;
+              if (!pts.length) return;
+              const svgRect = svg.getBoundingClientRect();
+              const xSvg = ((event.clientX - svgRect.left) / svgRect.width) * 560;
+              let nearest = pts[0];
+              let best = Math.abs(pts[0].x - xSvg);
+              for (let i = 1; i < pts.length; i += 1) {
+                const dist = Math.abs(pts[i].x - xSvg);
+                if (dist < best) {
+                  best = dist;
+                  nearest = pts[i];
+                }
+              }
+              tooltip.hidden = false;
+              elDate.textContent = `Week of ${shortDay.format(new Date(nearest.start + 'T00:00:00Z'))}`;
+              elMsg.textContent =
+                mode === 'cumulative'
+                  ? `${nearest.cumulative.toLocaleString()} cumulative contributions`
+                  : `${nearest.weekly} contributions this week`;
+              elMeta.textContent =
+                mode === 'cumulative'
+                  ? `+${nearest.weekly} that week`
+                  : `${nearest.cumulative.toLocaleString()} total by week end`;
+
+              focusLine.setAttribute('x1', nearest.x);
+              focusLine.setAttribute('x2', nearest.x);
+              focusDot.setAttribute('cx', nearest.x);
+              focusDot.setAttribute('cy', nearest.y);
+              focusLine.classList.add('is-visible');
+              focusDot.classList.add('is-visible');
+
+              const frameRect = frame.getBoundingClientRect();
+              const tipW = tooltip.offsetWidth || 220;
+              const px = (nearest.x / 560) * svgRect.width;
+              const left = Math.min(Math.max(px - tipW / 2, 8), frameRect.width - tipW - 8);
+              tooltip.style.left = `${left}px`;
+              tooltip.style.top = '8px';
+            });
+          };
+
+          hitbox.addEventListener('pointermove', handleMove);
+          hitbox.addEventListener('pointerenter', handleMove);
+          hitbox.addEventListener('pointerleave', () => {
+            tooltip.hidden = true;
+            focusLine.classList.remove('is-visible');
+            focusDot.classList.remove('is-visible');
+          });
+        });
+
+        // Interactive monthly bar chart
+        document.querySelectorAll('[data-monthly-graph]').forEach((frame) => {
+          const bars = JSON.parse(frame.dataset.bars || '[]');
+          if (!bars.length) return;
+          const svg = frame.querySelector('.commit-graph__svg');
+          const hitbox = frame.querySelector('.commit-graph__hitbox');
+          const tooltip = frame.querySelector('.commit-graph__tooltip');
+          const focusLine = frame.querySelector('.commit-graph__focus-line');
+          const focusDot = frame.querySelector('.commit-graph__focus-dot');
+          const elDate = frame.querySelector('.commit-graph__tooltip-date');
+          const elMsg = frame.querySelector('.commit-graph__tooltip-message');
+          const elMeta = frame.querySelector('.commit-graph__tooltip-meta');
+
+          let raf = 0;
+          const handleMove = (event) => {
+            if (raf) cancelAnimationFrame(raf);
+            raf = requestAnimationFrame(() => {
+              const svgRect = svg.getBoundingClientRect();
+              const xSvg = ((event.clientX - svgRect.left) / svgRect.width) * 560;
+              let nearest = bars[0];
+              let best = Math.abs(bars[0].x + bars[0].width / 2 - xSvg);
+              for (let i = 1; i < bars.length; i += 1) {
+                const cx = bars[i].x + bars[i].width / 2;
+                const dist = Math.abs(cx - xSvg);
+                if (dist < best) {
+                  best = dist;
+                  nearest = bars[i];
+                }
+              }
+              const cx = nearest.x + nearest.width / 2;
+              tooltip.hidden = false;
+              elDate.textContent = nearest.label;
+              elMsg.textContent = `${nearest.count} contributions`;
+              elMeta.textContent = 'GitHub calendar total';
+
+              focusLine.setAttribute('x1', cx);
+              focusLine.setAttribute('x2', cx);
+              focusDot.setAttribute('cx', cx);
+              focusDot.setAttribute('cy', nearest.y);
+              focusLine.classList.add('is-visible');
+              focusDot.classList.add('is-visible');
+
+              const frameRect = frame.getBoundingClientRect();
+              const tipW = tooltip.offsetWidth || 190;
+              const px = (cx / 560) * svgRect.width;
+              const left = Math.min(Math.max(px - tipW / 2, 8), frameRect.width - tipW - 8);
+              tooltip.style.left = `${left}px`;
+              tooltip.style.top = '8px';
+            });
+          };
+
+          hitbox.addEventListener('pointermove', handleMove);
+          hitbox.addEventListener('pointerenter', handleMove);
+          hitbox.addEventListener('pointerleave', () => {
+            tooltip.hidden = true;
+            focusLine.classList.remove('is-visible');
+            focusDot.classList.remove('is-visible');
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
