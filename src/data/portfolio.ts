@@ -26,6 +26,7 @@ export interface CategoryGroup {
 export const PROFILE = {
   name: 'Pratham Kamthan',
   role: 'AI Engineer / Systems Builder',
+  mascot: '/mascot.jpg',
   about:
     'I build products around AI models, covering the UI, APIs, data flows, and infrastructure they need in production. Most of my work is in TypeScript, Go, and Python. Outside work I spend time on Linux, 3D modelling, and security bugs.',
   github: 'https://github.com/rudy128',
@@ -41,6 +42,55 @@ export const CATEGORIES: CategoryGroup[] = [
     label: 'Projects',
     entries: [
       {
+        id: 'cefense',
+        title: 'Cefense',
+        kind: 'AI application security',
+        blurb:
+          'AI application security platform combining static analysis, dynamic testing, and agentic attack simulation against real codebases.',
+        points: [
+          'Built Go and Python backend services with organization-level multi-tenancy, RBAC, WorkOS auth, Supabase PostgreSQL, ChromaDB, and DeepSeek.',
+          'Ran isolated async scans on Google Cloud Run Jobs, cutting per-scan cost from ~$1,000 to ~$10 and overall cloud spend by 35%.',
+          'Benchmarked against Semgrep and Claude Code on NodeGoat, SecBench.js, and VAmPI while supporting 100 free-tier users and 8 enterprise organizations.',
+        ],
+        status: 'Shipped · 100 free-tier, 8 enterprise',
+        tags: ['Go', 'Python', 'PostgreSQL', 'ChromaDB', 'DeepSeek', 'WorkOS', 'Cloud Run Jobs'],
+        related: 'Next.js DNS Rebinding PoC, IndieRise',
+        links: [{ label: 'Website', href: 'https://cefense.com' }],
+        graphRepo: 'cefense',
+      },
+      {
+        id: 'indierise',
+        title: 'IndieRise',
+        kind: 'AI media infrastructure',
+        blurb:
+          'Backend and AI generation pipelines powering an image and video generation platform at 3.5M+ weekly API write requests.',
+        points: [
+          'Built TypeScript and Bun batch-writing services and REST APIs with WorkOS OAuth, running in production with zero downtime.',
+          'Integrated FAL image and video APIs behind LLM prompt-structuring and generation job orchestration.',
+          'Built Python, Polars, and SQL ETL jobs pulling DB2 and SQL Server data for KPI reporting, deployed on AWS with Docker, Jenkins, and GitLab CI.',
+        ],
+        status: 'Production · SDE II',
+        tags: ['TypeScript', 'Bun', 'FAL', 'LLMs', 'WorkOS', 'Polars', 'AWS', 'Docker'],
+        related: 'Cefense, Adaptive Streaming',
+        links: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/pratham-kamthan/' }],
+      },
+      {
+        id: 'fleetrr',
+        title: 'Fleetrr',
+        kind: 'Multi-vendor commerce',
+        blurb:
+          'Multi-vendor commerce and delivery platform built as a Turborepo monorepo with client, vendor, rider, and admin apps.',
+        points: [
+          'Built Next.js and Firebase flows covering storefront search, vendor inventory management, order routing, and live delivery maps.',
+          'Shared Firebase hooks, TypeScript configs, and TanStack Query state across workspace packages.',
+        ],
+        status: 'Shipped',
+        tags: ['Next.js', 'Turborepo', 'Firebase', 'TanStack Query', 'TypeScript'],
+        related: 'Forgebyte Solutions, Adaptive Streaming',
+        links: [{ label: 'Website', href: 'https://www.fleetrr.in' }],
+        graphRepo: 'fleetrr',
+      },
+      {
         id: 'adaptive-streaming',
         title: 'Adaptive Streaming',
         kind: 'Video infrastructure',
@@ -53,7 +103,7 @@ export const CATEGORIES: CategoryGroup[] = [
         ],
         status: 'Shipped',
         tags: ['React', 'Express', 'FFmpeg', 'Redis', 'WebSockets'],
-        related: 'Realtime Chat Hub, Fast Chat',
+        related: 'Realtime Chat Hub, IndieRise',
         links: [
           { label: 'Live App', href: 'https://adaptive-streaming-platform.vercel.app' },
           { label: 'GitHub', href: 'https://github.com/rudy128/adaptive-streaming-platform' },
@@ -75,78 +125,6 @@ export const CATEGORIES: CategoryGroup[] = [
         related: 'Adaptive Streaming',
         links: [{ label: 'GitHub', href: 'https://github.com/rudy128/mind-companion' }],
         graphRepo: 'mind-companion',
-      },
-      {
-        id: 'tokenx',
-        title: 'TokenX',
-        kind: 'Full-stack monorepo',
-        blurb:
-          'Ambassador program platform split into separate client and admin Next.js apps inside a Turborepo workspace.',
-        points: [
-          'Shared workspace packages hold the Prisma schema, auth helpers, React hooks, and UI components.',
-          'Covers ambassador onboarding, organization profiles, and submission review from the admin app.',
-        ],
-        status: 'Shipped',
-        tags: ['Next.js', 'Turborepo', 'TypeScript', 'Prisma'],
-        related: 'Flaneur, Zinikus',
-        links: [{ label: 'GitHub', href: 'https://github.com/rudy128/tokenx' }],
-        graphRepo: 'tokenx',
-      },
-      {
-        id: 'fast-chat',
-        title: 'Fast Chat',
-        kind: 'Realtime messaging',
-        blurb:
-          'Chat app pairing a Java 17 Spring Boot WebSocket server with a React TypeScript client.',
-        points: [
-          'Supports live room messaging and media sharing over persistent WebSocket connections.',
-          'Built across both backend and frontend, then deployed with a live demo.',
-        ],
-        status: 'Shipped',
-        tags: ['Spring Boot', 'Java', 'React', 'TypeScript', 'WebSockets'],
-        related: 'Realtime Chat Hub, Adaptive Streaming',
-        links: [
-          { label: 'Live App', href: 'https://java-ts-chat-app.vercel.app' },
-          { label: 'GitHub', href: 'https://github.com/rudy128/fast-chat' },
-        ],
-        graphRepo: 'fast-chat',
-      },
-      {
-        id: 'flaneur',
-        title: 'Flaneur',
-        kind: 'API and ingestion',
-        blurb:
-          'JWT-authenticated backend for pulling social posts, replies, quotes, and likes with resumable message jobs.',
-        points: [
-          'Paused message queues can resume from where they stopped without re-fetching earlier items.',
-          'Ships with Docker Compose files, Kubernetes manifests, and a shell deploy script.',
-        ],
-        status: 'Shipped',
-        tags: ['TypeScript', 'Docker', 'Kubernetes', 'REST API'],
-        related: 'TokenX, Telegram Media Bot',
-        links: [
-          { label: 'Live App', href: 'https://flaneur-two.vercel.app' },
-          { label: 'GitHub', href: 'https://github.com/rudy128/flaneur' },
-        ],
-        graphRepo: 'flaneur',
-      },
-      {
-        id: 'zinikus',
-        title: 'Zinikus',
-        kind: 'Web app',
-        blurb:
-          'Next.js web storefront deployed on Vercel with responsive product galleries and browsing views.',
-        points: [
-          'Built out the frontend pages, carousel views, and mobile layouts across 54 commits.',
-        ],
-        status: 'Shipped',
-        tags: ['Next.js', 'JavaScript', 'Vercel'],
-        related: 'TokenX, Forgebyte',
-        links: [
-          { label: 'Live App', href: 'https://zinikus.vercel.app' },
-          { label: 'GitHub', href: 'https://github.com/rudy128/zinikus' },
-        ],
-        graphRepo: 'zinikus',
       },
       {
         id: 'telegram-client',
@@ -176,7 +154,7 @@ export const CATEGORIES: CategoryGroup[] = [
         ],
         status: 'Shipped',
         tags: ['Go', 'WebSockets', 'Next.js', 'TypeScript'],
-        related: 'Fast Chat, P2P File Transfer',
+        related: 'Adaptive Streaming, P2P File Transfer',
         links: [{ label: 'GitHub', href: 'https://github.com/rudy128/go-webserver' }],
         graphRepo: 'go-webserver',
       },
@@ -291,18 +269,38 @@ export const CATEGORIES: CategoryGroup[] = [
     label: 'Experience',
     entries: [
       {
-        id: 'indierise',
+        id: 'indierise-role',
         title: 'IndieRise Research Labs',
-        kind: 'Software Engineer',
+        kind: 'Software Development Engineer II',
         blurb:
-          'Building AI products, backend services, and the production infrastructure behind them.',
+          'Owned backend services, AI image and video generation pipelines, database architecture, and AWS deployments.',
         points: [
-          'Ship model integrations, retrieval flows, tool use, and product UIs in TypeScript and Bun.',
-          'Build high-throughput batch-writing backend services and own their production reliability.',
+          'Built TypeScript and Bun batch-writing services processing 3.5M+ API write requests per week with zero downtime.',
+          'Integrated FAL APIs with LLM prompt enhancement, WorkOS OAuth, and SQL/Polars ETL jobs pulling DB2 and SQL Server data.',
+          'Containerized production workloads with Docker and automated deployments on AWS using Jenkins and GitLab CI.',
         ],
         status: 'Current · Chennai, India',
-        tags: ['AI Systems', 'TypeScript', 'Bun', 'Cloud', 'Backend'],
+        tags: ['TypeScript', 'Bun', 'FAL', 'WorkOS', 'Polars', 'AWS', 'Docker'],
+        related: 'IndieRise',
         links: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/pratham-kamthan/' }],
+      },
+      {
+        id: 'cefense-role',
+        title: 'Cefense',
+        kind: 'Chief Technology Officer',
+        blurb:
+          'Architected and built an AI application security platform for static, dynamic, and agentic codebase testing.',
+        points: [
+          'Built multi-tenant Go and Python services with RBAC, WorkOS auth, Supabase PostgreSQL, ChromaDB, and DeepSeek.',
+          'Cut scan costs from ~$1,000 to ~$10 and overall cloud spend by 35% on Google Cloud Run Jobs, supporting 100 free-tier users and 8 enterprise orgs.',
+        ],
+        status: 'Past role',
+        tags: ['Go', 'Python', 'Cloud Run Jobs', 'DeepSeek', 'WorkOS', 'SAST / DAST'],
+        related: 'Cefense, Next.js DNS Rebinding PoC',
+        links: [
+          { label: 'Website', href: 'https://cefense.com' },
+          { label: 'LinkedIn', href: 'https://www.linkedin.com/in/pratham-kamthan/' },
+        ],
       },
       {
         id: 'forgebyte',
@@ -311,26 +309,15 @@ export const CATEGORIES: CategoryGroup[] = [
         blurb:
           'Contract full-stack work shipping multi-vendor web apps in Next.js, TypeScript, and Firebase.',
         points: [
-          'Built Fleetr, a multi-vendor commerce product with separate client, vendor, rider, and admin dashboards plus live delivery maps.',
+          'Built Fleetrr, a multi-vendor commerce product with separate client, vendor, rider, and admin apps plus live delivery maps.',
         ],
         status: 'Contract',
         tags: ['Next.js', 'TypeScript', 'Firebase', 'TanStack Query'],
-        related: 'Fleetr, TokenX',
-        links: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/pratham-kamthan/' }],
-      },
-      {
-        id: 'cefense',
-        title: 'Cefense',
-        kind: 'Chief Technology Officer',
-        blurb:
-          'Led architecture, cloud infrastructure, and engineering execution.',
-        points: [
-          'Owned cloud deployments, security decisions, and technical direction across AWS, Azure, and GCP.',
+        related: 'Fleetrr',
+        links: [
+          { label: 'Fleetrr', href: 'https://www.fleetrr.in' },
+          { label: 'LinkedIn', href: 'https://www.linkedin.com/in/pratham-kamthan/' },
         ],
-        status: 'Past role',
-        tags: ['Architecture', 'Cloud Security', 'AWS / Azure / GCP', 'Terraform'],
-        related: 'Next.js DNS Rebinding PoC',
-        links: [{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/pratham-kamthan/' }],
       },
       {
         id: 'iit-madras',
@@ -358,11 +345,11 @@ export const CATEGORIES: CategoryGroup[] = [
         blurb:
           '12-month contribution curve pulled straight from GitHub for @rudy128.',
         points: [
-          '3,571 contributions across 291 active days with a 280-day streak and a 40-commit peak day.',
+          '3,576 contributions across 291 active days with a 280-day streak and a 40-commit peak day.',
           'Switch between Cumulative and Weekly, or hover anywhere on the curve to read exact weekly totals.',
         ],
         status: 'Synced from GitHub',
-        tags: ['3,571 Contributions', '280d Streak', '291 Active Days'],
+        tags: ['3,576 Contributions', '280d Streak', '291 Active Days'],
         links: [{ label: 'GitHub Profile', href: 'https://github.com/rudy128' }],
         customGraph: 'velocity',
       },
@@ -397,7 +384,7 @@ export const CATEGORIES: CategoryGroup[] = [
           'Open to engineering collaborations, consulting, and interesting systems work.',
           'Short, direct emails with a clear problem get the fastest reply.',
         ],
-        status: 'SDE at IndieRise · Chennai, India',
+        status: 'SDE II at IndieRise · Chennai, India',
         tags: ['AI Systems', 'Full-Stack', 'Infrastructure', 'Consulting'],
         links: [
           { label: 'Email', href: 'mailto:rudeus@rudeus.space' },
