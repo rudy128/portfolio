@@ -1,0 +1,3242 @@
+{
+  "generatedAt": "2026-12-02T08:00:35.237Z",
+  "username": "rudy128",
+  "repos": {
+    "adaptive-streaming-platform": {
+      "repo": "rudy128/adaptive-streaming-platform",
+      "totalCommits": 7,
+      "origin": "March 2026",
+      "lastUpdated": "8 months ago",
+      "startLabel": "Mar 2026",
+      "endLabel": "Mar 2026",
+      "points": [
+        {
+          "date": "2026-03-08T12:07:44Z",
+          "commits": 1,
+          "message": "feat: initialize React app with Vite, add basic styling and logo assets",
+          "sha": "58c5f1f",
+          "ts": 1772971664000,
+          "x": 8,
+          "y": 134
+        },
+        {
+          "date": "2026-03-08T13:12:57Z",
+          "commits": 2,
+          "message": "feat: implement video encoding service with HLS support",
+          "sha": "a2a12d9",
+          "ts": 1772975577000,
+          "x": 159.24,
+          "y": 121.67
+        },
+        {
+          "date": "2026-03-08T13:20:31Z",
+          "commits": 3,
+          "message": "feat: add environment variable support for API and WebSocket URLs, implement quality selector in VideoPlayer c",
+          "sha": "ff9c7a3",
+          "ts": 1772976031000,
+          "x": 176.79,
+          "y": 109.33
+        },
+        {
+          "date": "2026-03-08T13:37:37Z",
+          "commits": 4,
+          "message": "feat: enhance analytics dashboard with concurrent viewers chart and history tracking",
+          "sha": "1cd3dcb",
+          "ts": 1772977057000,
+          "x": 216.44,
+          "y": 97
+        },
+        {
+          "date": "2026-03-08T14:19:53Z",
+          "commits": 5,
+          "message": "fix: dynamic bitrate change",
+          "sha": "52da1dd",
+          "ts": 1772979593000,
+          "x": 314.46,
+          "y": 84.67
+        },
+        {
+          "date": "2026-03-08T14:22:14Z",
+          "commits": 6,
+          "message": "fix: analytics and user synconization",
+          "sha": "3aee0fe",
+          "ts": 1772979734000,
+          "x": 319.91,
+          "y": 72.33
+        },
+        {
+          "date": "2026-03-08T15:58:00Z",
+          "commits": 7,
+          "message": "chore: add README.md with project overview, architecture, features, and setup instructions",
+          "sha": "1076d83",
+          "ts": 1772985480000,
+          "x": 542,
+          "y": 60
+        }
+      ]
+    },
+    "mind-companion": {
+      "repo": "rudy128/mind-companion",
+      "totalCommits": 127,
+      "origin": "February 2026",
+      "lastUpdated": "7 months ago",
+      "startLabel": "Feb 2026",
+      "endLabel": "Apr 2026",
+      "points": [
+        {
+          "date": "2026-02-28T07:46:52Z",
+          "commits": 1,
+          "message": "feat: heartrate,tft fixed",
+          "sha": "ceb8c95",
+          "ts": 1772264812000,
+          "x": 8,
+          "y": 134
+        },
+        {
+          "date": "2026-03-02T22:27:28Z",
+          "commits": 4,
+          "message": "Base Commit",
+          "sha": "d8ee711",
+          "ts": 1772490448000,
+          "x": 33.57,
+          "y": 132.24
+        },
+        {
+          "date": "2026-03-04T02:10:29Z",
+          "commits": 6,
+          "message": "4,29",
+          "sha": "1238a93",
+          "ts": 1772590229000,
+          "x": 44.88,
+          "y": 131.06
+        },
+        {
+          "date": "2026-03-10T19:03:34Z",
+          "commits": 9,
+          "message": "current",
+          "sha": "5182877",
+          "ts": 1773169414000,
+          "x": 110.53,
+          "y": 129.3
+        },
+        {
+          "date": "2026-03-13T07:52:38Z",
+          "commits": 22,
+          "message": "Refactor audio decoding in AudioDebug component to ensure base64 string is cleaned and validated before proces",
+          "sha": "ee31c09",
+          "ts": 1773388358000,
+          "x": 135.34,
+          "y": 121.67
+        },
+        {
+          "date": "2026-03-16T02:02:20Z",
+          "commits": 30,
+          "message": "fix: dsahboard camera time issue",
+          "sha": "031d646",
+          "ts": 1773626540000,
+          "x": 162.34,
+          "y": 116.97
+        },
+        {
+          "date": "2026-03-16T17:28:39Z",
+          "commits": 33,
+          "message": "feat: alarm on and off button",
+          "sha": "0928d7c",
+          "ts": 1773682119000,
+          "x": 168.64,
+          "y": 115.21
+        },
+        {
+          "date": "2026-03-17T06:13:05Z",
+          "commits": 44,
+          "message": "refactor: update audio quote mappings to use distinct audio files for each quote",
+          "sha": "c3cfcac",
+          "ts": 1773727985000,
+          "x": 173.84,
+          "y": 108.75
+        },
+        {
+          "date": "2026-03-18T07:43:06Z",
+          "commits": 68,
+          "message": "refactor: reposition overall stress card in the dashboard layout for improved visibility and consistency",
+          "sha": "6aa46ed",
+          "ts": 1773819786000,
+          "x": 184.24,
+          "y": 94.65
+        },
+        {
+          "date": "2026-03-24T17:45:37Z",
+          "commits": 73,
+          "message": "feat: enhance overall stress calculation and UI feedback with new sleep modifier and stress levels",
+          "sha": "a328612",
+          "ts": 1774374337000,
+          "x": 247.1,
+          "y": 91.71
+        },
+        {
+          "date": "2026-03-27T22:11:38Z",
+          "commits": 81,
+          "message": "chore: add Adafruit ILI9341 library for TFT display functionality",
+          "sha": "aa1a79b",
+          "ts": 1774649498000,
+          "x": 278.29,
+          "y": 87.02
+        },
+        {
+          "date": "2026-03-30T18:36:35Z",
+          "commits": 92,
+          "message": "refactor: streamline temperature display logic by removing degree helper function",
+          "sha": "92038db",
+          "ts": 1774895795000,
+          "x": 306.2,
+          "y": 80.56
+        },
+        {
+          "date": "2026-04-05T22:04:20Z",
+          "commits": 98,
+          "message": "refactor: simplify MQTT connection handling and update state management",
+          "sha": "c0b6cef",
+          "ts": 1775426660000,
+          "x": 366.37,
+          "y": 77.03
+        },
+        {
+          "date": "2026-04-07T07:25:08Z",
+          "commits": 124,
+          "message": "fix: update stress label for clarity in data representation",
+          "sha": "a9ce10c",
+          "ts": 1775546708000,
+          "x": 379.98,
+          "y": 61.76
+        },
+        {
+          "date": "2026-04-23T20:30:15Z",
+          "commits": 127,
+          "message": "refactor: enhance heart rate processing logic for improved accuracy",
+          "sha": "473895d",
+          "ts": 1776976215000,
+          "x": 542,
+          "y": 60
+        }
+      ]
+    },
+    "tokenx": {
+      "repo": "rudy128/tokenx",
+      "totalCommits": 67,
+      "origin": "November 2025",
+      "lastUpdated": "10 months ago",
+      "startLabel": "Nov 2025",
+      "endLabel": "Jan 2026",
+      "points": [
+        {
+          "date": "2025-10-31T20:11:06Z",
+          "commits": 1,
+          "message": "UI/UX and Flow Fix #1",
+          "sha": "9f09aac",
+          "ts": 1761941466000,
+          "x": 8,
+          "y": 134
+        },
+        {
+          "date": "2025-11-07T00:16:29Z",
+          "commits": 8,
+          "message": "feat: add task management functionality with task creation and listing",
+          "sha": "42e508c",
+          "ts": 1762474589000,
+          "x": 45.15,
+          "y": 126.15
+        },
+        {
+          "date": "2025-11-09T02:02:43Z",
+          "commits": 15,
+          "message": "feat: replace mock leaderboard data with real API integration and enhance error handling",
+          "sha": "5f5cf7e",
+          "ts": 1762653763000,
+          "x": 57.63,
+          "y": 118.3
+        },
+        {
+          "date": "2025-11-09T15:21:17Z",
+          "commits": 16,
+          "message": "Admin & Ambassador sides sync Fix of Tasks and Campaigns #2",
+          "sha": "6be2c04",
+          "ts": 1762701677000,
+          "x": 60.97,
+          "y": 117.18
+        },
+        {
+          "date": "2025-11-10T20:40:28Z",
+          "commits": 21,
+          "message": "Manual/AI Method Tasks Flow Fix",
+          "sha": "7a7799c",
+          "ts": 1762807228000,
+          "x": 68.33,
+          "y": 111.58
+        },
+        {
+          "date": "2025-11-11T05:19:06Z",
+          "commits": 22,
+          "message": "Add Twitter handle alert dialog and validation in task submission flow",
+          "sha": "4c49df7",
+          "ts": 1762838346000,
+          "x": 70.5,
+          "y": 110.45
+        },
+        {
+          "date": "2025-11-11T14:04:33Z",
+          "commits": 25,
+          "message": "Add subtask type for Twitter verification in task fetching logic",
+          "sha": "eaffe80",
+          "ts": 1762869873000,
+          "x": 72.69,
+          "y": 107.09
+        },
+        {
+          "date": "2025-11-11T21:17:26Z",
+          "commits": 26,
+          "message": "Add Docker support for client and admin applications with health checks and environment configurations",
+          "sha": "6a5e3e6",
+          "ts": 1762895846000,
+          "x": 74.5,
+          "y": 105.97
+        },
+        {
+          "date": "2025-11-12T20:26:42Z",
+          "commits": 28,
+          "message": "Client side noticeable fixes (Tasks same page and flows)",
+          "sha": "0be1d04",
+          "ts": 1762979202000,
+          "x": 80.31,
+          "y": 103.73
+        },
+        {
+          "date": "2025-11-25T12:09:53Z",
+          "commits": 30,
+          "message": "Refactor subtask handling to ensure type safety and improve upload proof subtask management; enhance task deta",
+          "sha": "09c310b",
+          "ts": 1764072593000,
+          "x": 156.5,
+          "y": 101.48
+        },
+        {
+          "date": "2025-11-25T18:55:29Z",
+          "commits": 32,
+          "message": "Docker packages copy line edit for PUSH",
+          "sha": "9e55254",
+          "ts": 1764096929000,
+          "x": 158.19,
+          "y": 99.24
+        },
+        {
+          "date": "2025-12-05T18:09:03Z",
+          "commits": 33,
+          "message": "Client side: Creds error fix",
+          "sha": "2722da7",
+          "ts": 1764958143000,
+          "x": 218.21,
+          "y": 98.12
+        },
+        {
+          "date": "2025-12-09T20:25:54Z",
+          "commits": 35,
+          "message": "v2: UI Upgrade - Ecosystem Page",
+          "sha": "552e234",
+          "ts": 1765311954000,
+          "x": 242.86,
+          "y": 95.88
+        },
+        {
+          "date": "2025-12-25T19:59:17Z",
+          "commits": 36,
+          "message": "Revert \"v2: UI Upgrade - Ecosystem Page\"",
+          "sha": "3b6b92d",
+          "ts": 1766692757000,
+          "x": 339.07,
+          "y": 94.76
+        },
+        {
+          "date": "2025-12-26T13:19:51Z",
+          "commits": 38,
+          "message": "Eslint client errors fix",
+          "sha": "eb66c8c",
+          "ts": 1766755191000,
+          "x": 343.43,
+          "y": 92.52
+        },
+        {
+          "date": "2026-01-03T21:21:04Z",
+          "commits": 39,
+          "message": "feat: implement organization management features including dashboard, members, tasks, and submissions",
+          "sha": "906ebe0",
+          "ts": 1767475264000,
+          "x": 393.6,
+          "y": 91.39
+        },
+        {
+          "date": "2026-01-05T14:00:55Z",
+          "commits": 49,
+          "message": "feat: implement task editing functionality with validation and subtask management",
+          "sha": "7244cad",
+          "ts": 1767621655000,
+          "x": 403.8,
+          "y": 80.18
+        },
+        {
+          "date": "2026-01-06T12:15:22Z",
+          "commits": 59,
+          "message": "build: Refactor task handling and submission logic, update dependencies, and enhance Twitter verification proc",
+          "sha": "3ac0eba",
+          "ts": 1767701722000,
+          "x": 409.38,
+          "y": 68.97
+        },
+        {
+          "date": "2026-01-07T09:53:42Z",
+          "commits": 66,
+          "message": "deploy(org): fix lockfile",
+          "sha": "d2663d6",
+          "ts": 1767779622000,
+          "x": 414.81,
+          "y": 61.12
+        },
+        {
+          "date": "2026-01-28T12:56:00Z",
+          "commits": 67,
+          "message": "fix(orgs): add description and link fields to submission tasks",
+          "sha": "2b8c195",
+          "ts": 1769604960000,
+          "x": 542,
+          "y": 60
+        }
+      ]
+    },
+    "fast-chat": {
+      "repo": "rudy128/fast-chat",
+      "totalCommits": 56,
+      "origin": "July 2025",
+      "lastUpdated": "7 months ago",
+      "startLabel": "Jul 2025",
+      "endLabel": "Apr 2026",
+      "points": [
+        {
+          "date": "2025-07-26T12:51:37Z",
+          "commits": 1,
+          "message": "feat: add Maven POM configuration for Spring Boot messaging backend",
+          "sha": "72452fa",
+          "ts": 1753534297000,
+          "x": 8,
+          "y": 134
+        },
+        {
+          "date": "2025-07-27T10:36:34Z",
+          "commits": 52,
+          "message": "feat: added toast and dark theme",
+          "sha": "aff1a7a",
+          "ts": 1753612594000,
+          "x": 9.85,
+          "y": 65.38
+        },
+        {
+          "date": "2026-04-13T12:37:46Z",
+          "commits": 55,
+          "message": "docs: update README to include demo video",
+          "sha": "98ecb2f",
+          "ts": 1776083866000,
+          "x": 541.99,
+          "y": 61.35
+        },
+        {
+          "date": "2026-04-13T12:44:46Z",
+          "commits": 56,
+          "message": "Remove demo video iframe from README",
+          "sha": "28727fe",
+          "ts": 1776084286000,
+          "x": 542,
+          "y": 60
+        }
+      ]
+    },
+    "flaneur": {
+      "repo": "rudy128/flaneur",
+      "totalCommits": 31,
+      "origin": "September 2025",
+      "lastUpdated": "1 year ago",
+      "startLabel": "Sep 2025",
+      "endLabel": "Nov 2025",
+      "points": [
+        {
+          "date": "2025-09-16T12:15:14Z",
+          "commits": 1,
+          "message": "feat: initialize frontend with Vite and React setup",
+          "sha": "80b8a7a",
+          "ts": 1758024914000,
+          "x": 8,
+          "y": 134
+        },
+        {
+          "date": "2025-09-16T19:37:16Z",
+          "commits": 2,
+          "message": "dev: add Dockerfile for backend and frontend services with docker-compose setup",
+          "sha": "ba86b03",
+          "ts": 1758051436000,
+          "x": 10.52,
+          "y": 131.53
+        },
+        {
+          "date": "2025-09-17T10:01:36Z",
+          "commits": 5,
+          "message": "feat: add authenticated layout with navigation and sidebar components",
+          "sha": "9fd474b",
+          "ts": 1758103296000,
+          "x": 15.45,
+          "y": 124.13
+        },
+        {
+          "date": "2025-09-18T00:08:24Z",
+          "commits": 6,
+          "message": "refactor: update User ID type to uuid.UUID in backend models and auth service; change user_id to string in fro",
+          "sha": "3c2029e",
+          "ts": 1758154104000,
+          "x": 20.28,
+          "y": 121.67
+        },
+        {
+          "date": "2025-09-19T16:36:49Z",
+          "commits": 14,
+          "message": "refactor(prod): Update docker-compose configuration to modify backend port and remove unused service ports",
+          "sha": "543ad46",
+          "ts": 1758299809000,
+          "x": 34.12,
+          "y": 101.93
+        },
+        {
+          "date": "2025-09-20T19:56:08Z",
+          "commits": 19,
+          "message": "feat: Implement rate limiting for Twitter API calls and deduct requests after successful operations",
+          "sha": "2d093c0",
+          "ts": 1758398168000,
+          "x": 43.47,
+          "y": 89.6
+        },
+        {
+          "date": "2025-11-06T12:25:46Z",
+          "commits": 23,
+          "message": "feat: Update Dockerfile and docker-compose for backend service configuration and environment variables",
+          "sha": "4a90c2b",
+          "ts": 1762431946000,
+          "x": 426.76,
+          "y": 79.73
+        },
+        {
+          "date": "2025-11-15T06:34:44Z",
+          "commits": 25,
+          "message": "feat: Implement single WhatsApp account restriction and enhance SendMessages layout with sidebar",
+          "sha": "cd5ab42",
+          "ts": 1763188484000,
+          "x": 498.64,
+          "y": 74.8
+        },
+        {
+          "date": "2025-11-15T19:14:11Z",
+          "commits": 28,
+          "message": "feat: Enhance Slider component to support range selection with dual thumbs",
+          "sha": "28aa71b",
+          "ts": 1763234051000,
+          "x": 502.97,
+          "y": 67.4
+        },
+        {
+          "date": "2025-11-19T14:14:39Z",
+          "commits": 29,
+          "message": "feat: Enhance WhatsApp API with account deletion and message logging features",
+          "sha": "9830d91",
+          "ts": 1763561679000,
+          "x": 534.1,
+          "y": 64.93
+        },
+        {
+          "date": "2025-11-20T13:18:58Z",
+          "commits": 30,
+          "message": "feat(k8s): Implement Kubernetes manager for WhatsApp service pod management",
+          "sha": "1307db4",
+          "ts": 1763644738000,
+          "x": 542,
+          "y": 62.47
+        },
+        {
+          "date": "2025-11-20T13:19:50Z",
+          "commits": 31,
+          "message": "feat: Add resume paused messages feature and update message logs and UI for paused status",
+          "sha": "f8fe280",
+          "ts": 1763644790000,
+          "x": 542,
+          "y": 60
+        }
+      ]
+    },
+    "zinikus": {
+      "repo": "rudy128/zinikus",
+      "totalCommits": 54,
+      "origin": "November 2024",
+      "lastUpdated": "1 year ago",
+      "startLabel": "Nov 2024",
+      "endLabel": "Aug 2025",
+      "points": [
+        {
+          "date": "2024-11-10T02:29:45Z",
+          "commits": 1,
+          "message": "First Draft",
+          "sha": "6a7cad0",
+          "ts": 1731205785000,
+          "x": 8,
+          "y": 134
+        },
+        {
+          "date": "2024-11-10T23:47:09Z",
+          "commits": 2,
+          "message": "Added Partners",
+          "sha": "5bc7c96",
+          "ts": 1731282429000,
+          "x": 9.79,
+          "y": 132.6
+        },
+        {
+          "date": "2024-11-12T00:33:53Z",
+          "commits": 4,
+          "message": "fixed: Scorched Look of the website",
+          "sha": "3ae1601",
+          "ts": 1731371633000,
+          "x": 11.87,
+          "y": 129.81
+        },
+        {
+          "date": "2024-11-29T04:39:57Z",
+          "commits": 6,
+          "message": "Added Hero Animation",
+          "sha": "251f00f",
+          "ts": 1732855197000,
+          "x": 46.52,
+          "y": 127.02
+        },
+        {
+          "date": "2024-12-12T21:48:51Z",
+          "commits": 7,
+          "message": "feat: home page skeletal",
+          "sha": "3172e10",
+          "ts": 1734040131000,
+          "x": 74.18,
+          "y": 125.62
+        },
+        {
+          "date": "2024-12-29T15:54:13Z",
+          "commits": 9,
+          "message": "feat: added products page",
+          "sha": "4253e73",
+          "ts": 1735487653000,
+          "x": 107.99,
+          "y": 122.83
+        },
+        {
+          "date": "2025-01-03T19:41:55Z",
+          "commits": 16,
+          "message": "feat: added our-services section",
+          "sha": "772bc8e",
+          "ts": 1735933315000,
+          "x": 118.39,
+          "y": 113.06
+        },
+        {
+          "date": "2025-01-15T16:32:49Z",
+          "commits": 17,
+          "message": "chore: changed text and products dialog",
+          "sha": "ed857cc",
+          "ts": 1736958769000,
+          "x": 142.34,
+          "y": 111.66
+        },
+        {
+          "date": "2025-02-11T02:37:55Z",
+          "commits": 19,
+          "message": "feat: Added Zephyr Page, Changed Zoro, Zeno Page",
+          "sha": "12b7b36",
+          "ts": 1739241475000,
+          "x": 195.64,
+          "y": 108.87
+        },
+        {
+          "date": "2025-02-12T11:14:49Z",
+          "commits": 21,
+          "message": "fix: fixed ContantUs.jsx",
+          "sha": "80444bb",
+          "ts": 1739358889000,
+          "x": 198.38,
+          "y": 106.08
+        },
+        {
+          "date": "2025-03-03T13:16:33Z",
+          "commits": 22,
+          "message": "ui: added sticky side column in product pages and made header appear-disappear on scroll and mouse position",
+          "sha": "a79aa4b",
+          "ts": 1741007793000,
+          "x": 236.88,
+          "y": 104.68
+        },
+        {
+          "date": "2025-03-16T17:42:36Z",
+          "commits": 26,
+          "message": "fixed(ui): header and css",
+          "sha": "286be6b",
+          "ts": 1742146956000,
+          "x": 263.49,
+          "y": 99.09
+        },
+        {
+          "date": "2025-03-23T17:41:07Z",
+          "commits": 30,
+          "message": "Merge pull request #2 from THEYASHGAUR/master",
+          "sha": "64d02ac",
+          "ts": 1742751667000,
+          "x": 277.61,
+          "y": 93.51
+        },
+        {
+          "date": "2025-03-30T00:16:39Z",
+          "commits": 31,
+          "message": "fix: ui issues",
+          "sha": "b3b3a39",
+          "ts": 1743293799000,
+          "x": 290.26,
+          "y": 92.11
+        },
+        {
+          "date": "2025-04-03T13:08:08Z",
+          "commits": 40,
+          "message": "Merge branch 'master' of https://github.com/THEYASHGAUR/zinikus",
+          "sha": "cb75a0b",
+          "ts": 1743685688000,
+          "x": 299.42,
+          "y": 79.55
+        },
+        {
+          "date": "2025-05-04T15:41:03Z",
+          "commits": 43,
+          "message": "fix: build issues",
+          "sha": "4c9316a",
+          "ts": 1746373263000,
+          "x": 362.17,
+          "y": 75.36
+        },
+        {
+          "date": "2025-05-11T20:29:01Z",
+          "commits": 46,
+          "message": "fix: build fixes",
+          "sha": "e1d57dd",
+          "ts": 1746995341000,
+          "x": 376.7,
+          "y": 71.17
+        },
+        {
+          "date": "2025-05-14T14:31:29Z",
+          "commits": 47,
+          "message": "fix: text fixes in second blog",
+          "sha": "0fd72e7",
+          "ts": 1747233089000,
+          "x": 382.25,
+          "y": 69.77
+        },
+        {
+          "date": "2025-07-13T03:21:43Z",
+          "commits": 51,
+          "message": "fix: partners marquee fix#1",
+          "sha": "c7fa992",
+          "ts": 1752376903000,
+          "x": 502.36,
+          "y": 64.19
+        },
+        {
+          "date": "2025-08-01T18:48:59Z",
+          "commits": 53,
+          "message": "feat: added wayahead icon in partners",
+          "sha": "0f05852",
+          "ts": 1754074139000,
+          "x": 541.99,
+          "y": 61.4
+        },
+        {
+          "date": "2025-08-01T18:52:53Z",
+          "commits": 54,
+          "message": "chore: slick-carasoul package",
+          "sha": "0ed96f3",
+          "ts": 1754074373000,
+          "x": 542,
+          "y": 60
+        }
+      ]
+    },
+    "telegram-client": {
+      "repo": "rudy128/telegram-client",
+      "totalCommits": 8,
+      "origin": "January 2025",
+      "lastUpdated": "1 year ago",
+      "startLabel": "Jan 2025",
+      "endLabel": "Jan 2025",
+      "points": [
+        {
+          "date": "2025-01-15T00:41:32Z",
+          "commits": 1,
+          "message": "chore: basic complete",
+          "sha": "4dec121",
+          "ts": 1736901692000,
+          "x": 8,
+          "y": 134
+        },
+        {
+          "date": "2025-01-15T16:56:22Z",
+          "commits": 5,
+          "message": "Create README.md",
+          "sha": "e31725d",
+          "ts": 1736960182000,
+          "x": 225.79,
+          "y": 91.71
+        },
+        {
+          "date": "2025-01-16T09:47:41Z",
+          "commits": 7,
+          "message": "chore: fixed the Readme",
+          "sha": "c476bce",
+          "ts": 1737020861000,
+          "x": 451.73,
+          "y": 70.57
+        },
+        {
+          "date": "2025-01-16T16:31:43Z",
+          "commits": 8,
+          "message": "fix: message sending using username",
+          "sha": "15e5932",
+          "ts": 1737045103000,
+          "x": 542,
+          "y": 60
+        }
+      ]
+    },
+    "go-webserver": {
+      "repo": "rudy128/go-webserver",
+      "totalCommits": 2,
+      "origin": "October 2024",
+      "lastUpdated": "2 years ago",
+      "startLabel": "Oct 2024",
+      "endLabel": "Oct 2024",
+      "points": [
+        {
+          "date": "2024-10-26T06:06:49Z",
+          "commits": 1,
+          "message": "feat: added chat with room creation",
+          "sha": "d10575e",
+          "ts": 1729922809000,
+          "x": 8,
+          "y": 134
+        },
+        {
+          "date": "2024-10-27T03:42:32Z",
+          "commits": 2,
+          "message": "Update README.md",
+          "sha": "712dbc9",
+          "ts": 1730000552000,
+          "x": 542,
+          "y": 60
+        }
+      ]
+    },
+    "p2p-go": {
+      "repo": "rudy128/p2p-go",
+      "totalCommits": 1,
+      "origin": "October 2024",
+      "lastUpdated": "2 years ago",
+      "startLabel": "Oct 2024",
+      "endLabel": "Oct 2024",
+      "points": [
+        {
+          "date": "2024-10-24T17:31:27Z",
+          "commits": 1,
+          "message": "First Draft",
+          "sha": "a5d10b3",
+          "ts": 1729791087000,
+          "x": 542,
+          "y": 92
+        }
+      ]
+    },
+    "yodoq": {
+      "repo": "rudy128/yodoq",
+      "totalCommits": 8,
+      "origin": "May 2026",
+      "lastUpdated": "2 months ago",
+      "startLabel": "May 2026",
+      "endLabel": "Sep 2026",
+      "points": [
+        {
+          "date": "2026-05-05T09:19:48Z",
+          "commits": 1,
+          "message": "init: YODOQ take home scaffold",
+          "sha": "b7162e4",
+          "ts": 1777972788000,
+          "x": 8,
+          "y": 134
+        },
+        {
+          "date": "2026-09-03T19:46:50Z",
+          "commits": 4,
+          "message": "docs: Readme Update",
+          "sha": "7b5a2c7",
+          "ts": 1788464810000,
+          "x": 524.86,
+          "y": 102.29
+        },
+        {
+          "date": "2026-09-07T20:25:36Z",
+          "commits": 7,
+          "message": "feat(harness): separate raw and idempotent worker runs",
+          "sha": "13e1eb8",
+          "ts": 1788812736000,
+          "x": 542,
+          "y": 70.57
+        },
+        {
+          "date": "2026-09-07T20:25:44Z",
+          "commits": 8,
+          "message": "docs: explain queue and harness changes",
+          "sha": "77a9cd1",
+          "ts": 1788812744000,
+          "x": 542,
+          "y": 60
+        }
+      ]
+    },
+    "nextjs-image-optimizer-dns-rebinding-poc": {
+      "repo": "rudy128/nextjs-image-optimizer-dns-rebinding-poc",
+      "totalCommits": 2,
+      "origin": "September 2026",
+      "lastUpdated": "2 months ago",
+      "startLabel": "Sep 2026",
+      "endLabel": "Sep 2026",
+      "points": [
+        {
+          "date": "2026-09-29T15:23:42Z",
+          "commits": 1,
+          "message": "Add reproducible Next.js image optimizer DNS rebinding PoC",
+          "sha": "a73e868",
+          "ts": 1790695422000,
+          "x": 8,
+          "y": 134
+        },
+        {
+          "date": "2026-09-29T15:29:47Z",
+          "commits": 2,
+          "message": "Move PoC DNS server into its own file",
+          "sha": "98bd127",
+          "ts": 1790695787000,
+          "x": 542,
+          "y": 60
+        }
+      ]
+    },
+    "solid-lazy-first-dispose-repro": {
+      "repo": "rudy128/solid-lazy-first-dispose-repro",
+      "totalCommits": 2,
+      "origin": "November 2026",
+      "lastUpdated": "22 days ago",
+      "startLabel": "Nov 2026",
+      "endLabel": "Nov 2026",
+      "points": [
+        {
+          "date": "2026-11-09T20:59:10Z",
+          "commits": 1,
+          "message": "Reproduce lazy survivor blank after first instance unmounts",
+          "sha": "df661ee",
+          "ts": 1794257950000,
+          "x": 8,
+          "y": 134
+        },
+        {
+          "date": "2026-11-09T21:00:52Z",
+          "commits": 2,
+          "message": "Link live demo and verification run",
+          "sha": "993fe87",
+          "ts": 1794258052000,
+          "x": 542,
+          "y": 60
+        }
+      ]
+    },
+    "solid-transition-oom-repro": {
+      "repo": "rudy128/solid-transition-oom-repro",
+      "totalCommits": 3,
+      "origin": "November 2026",
+      "lastUpdated": "22 days ago",
+      "startLabel": "Nov 2026",
+      "endLabel": "Nov 2026",
+      "points": [
+        {
+          "date": "2026-11-09T19:02:06Z",
+          "commits": 1,
+          "message": "Add Solid pending transition OOM reproduction",
+          "sha": "a361974",
+          "ts": 1794250926000,
+          "x": 8,
+          "y": 134
+        },
+        {
+          "date": "2026-11-09T19:06:48Z",
+          "commits": 2,
+          "message": "Allow reproduction to run without exposed GC",
+          "sha": "91ac191",
+          "ts": 1794251208000,
+          "x": 300.4,
+          "y": 97
+        },
+        {
+          "date": "2026-11-09T19:10:41Z",
+          "commits": 3,
+          "message": "Reject unsupported memory runtimes and verify OOM in CI",
+          "sha": "48a009a",
+          "ts": 1794251441000,
+          "x": 542,
+          "y": 60
+        }
+      ]
+    }
+  },
+  "contributions": {
+    "totalContributions": 3571,
+    "activeDays": 291,
+    "longestStreak": 280,
+    "peakDay": {
+      "date": "2026-08-31",
+      "count": 40
+    },
+    "startDate": "2025-11-30",
+    "endDate": "2026-12-02",
+    "months": [
+      {
+        "month": "2025-11",
+        "label": "Nov 25",
+        "count": 10
+      },
+      {
+        "month": "2025-12",
+        "label": "Dec 25",
+        "count": 337
+      },
+      {
+        "month": "2026-01",
+        "label": "Jan 26",
+        "count": 446
+      },
+      {
+        "month": "2026-02",
+        "label": "Feb 26",
+        "count": 395
+      },
+      {
+        "month": "2026-03",
+        "label": "Mar 26",
+        "count": 437
+      },
+      {
+        "month": "2026-04",
+        "label": "Apr 26",
+        "count": 385
+      },
+      {
+        "month": "2026-05",
+        "label": "May 26",
+        "count": 365
+      },
+      {
+        "month": "2026-06",
+        "label": "Jun 26",
+        "count": 344
+      },
+      {
+        "month": "2026-07",
+        "label": "Jul 26",
+        "count": 360
+      },
+      {
+        "month": "2026-08",
+        "label": "Aug 26",
+        "count": 406
+      },
+      {
+        "month": "2026-09",
+        "label": "Sep 26",
+        "count": 53
+      },
+      {
+        "month": "2026-10",
+        "label": "Oct 26",
+        "count": 20
+      },
+      {
+        "month": "2026-11",
+        "label": "Nov 26",
+        "count": 13
+      },
+      {
+        "month": "2026-12",
+        "label": "Dec 26",
+        "count": 0
+      }
+    ],
+    "weekly": [
+      {
+        "start": "2025-11-30",
+        "end": "2025-12-06",
+        "count": 80
+      },
+      {
+        "start": "2025-12-07",
+        "end": "2025-12-13",
+        "count": 81
+      },
+      {
+        "start": "2025-12-14",
+        "end": "2025-12-20",
+        "count": 67
+      },
+      {
+        "start": "2025-12-21",
+        "end": "2025-12-27",
+        "count": 75
+      },
+      {
+        "start": "2025-12-28",
+        "end": "2026-01-03",
+        "count": 73
+      },
+      {
+        "start": "2026-01-04",
+        "end": "2026-01-10",
+        "count": 155
+      },
+      {
+        "start": "2026-01-11",
+        "end": "2026-01-17",
+        "count": 81
+      },
+      {
+        "start": "2026-01-18",
+        "end": "2026-01-24",
+        "count": 92
+      },
+      {
+        "start": "2026-01-25",
+        "end": "2026-01-31",
+        "count": 89
+      },
+      {
+        "start": "2026-02-01",
+        "end": "2026-02-07",
+        "count": 84
+      },
+      {
+        "start": "2026-02-08",
+        "end": "2026-02-14",
+        "count": 133
+      },
+      {
+        "start": "2026-02-15",
+        "end": "2026-02-21",
+        "count": 91
+      },
+      {
+        "start": "2026-02-22",
+        "end": "2026-02-28",
+        "count": 87
+      },
+      {
+        "start": "2026-03-01",
+        "end": "2026-03-07",
+        "count": 76
+      },
+      {
+        "start": "2026-03-08",
+        "end": "2026-03-14",
+        "count": 111
+      },
+      {
+        "start": "2026-03-15",
+        "end": "2026-03-21",
+        "count": 117
+      },
+      {
+        "start": "2026-03-22",
+        "end": "2026-03-28",
+        "count": 100
+      },
+      {
+        "start": "2026-03-29",
+        "end": "2026-04-04",
+        "count": 91
+      },
+      {
+        "start": "2026-04-05",
+        "end": "2026-04-11",
+        "count": 120
+      },
+      {
+        "start": "2026-04-12",
+        "end": "2026-04-18",
+        "count": 85
+      },
+      {
+        "start": "2026-04-19",
+        "end": "2026-04-25",
+        "count": 79
+      },
+      {
+        "start": "2026-04-26",
+        "end": "2026-05-02",
+        "count": 53
+      },
+      {
+        "start": "2026-05-03",
+        "end": "2026-05-09",
+        "count": 74
+      },
+      {
+        "start": "2026-05-10",
+        "end": "2026-05-16",
+        "count": 92
+      },
+      {
+        "start": "2026-05-17",
+        "end": "2026-05-23",
+        "count": 83
+      },
+      {
+        "start": "2026-05-24",
+        "end": "2026-05-30",
+        "count": 98
+      },
+      {
+        "start": "2026-05-31",
+        "end": "2026-06-06",
+        "count": 62
+      },
+      {
+        "start": "2026-06-07",
+        "end": "2026-06-13",
+        "count": 82
+      },
+      {
+        "start": "2026-06-14",
+        "end": "2026-06-20",
+        "count": 86
+      },
+      {
+        "start": "2026-06-21",
+        "end": "2026-06-27",
+        "count": 79
+      },
+      {
+        "start": "2026-06-28",
+        "end": "2026-07-04",
+        "count": 93
+      },
+      {
+        "start": "2026-07-05",
+        "end": "2026-07-11",
+        "count": 88
+      },
+      {
+        "start": "2026-07-12",
+        "end": "2026-07-18",
+        "count": 89
+      },
+      {
+        "start": "2026-07-19",
+        "end": "2026-07-25",
+        "count": 71
+      },
+      {
+        "start": "2026-07-26",
+        "end": "2026-08-01",
+        "count": 69
+      },
+      {
+        "start": "2026-08-02",
+        "end": "2026-08-08",
+        "count": 78
+      },
+      {
+        "start": "2026-08-09",
+        "end": "2026-08-15",
+        "count": 100
+      },
+      {
+        "start": "2026-08-16",
+        "end": "2026-08-22",
+        "count": 102
+      },
+      {
+        "start": "2026-08-23",
+        "end": "2026-08-29",
+        "count": 69
+      },
+      {
+        "start": "2026-08-30",
+        "end": "2026-09-05",
+        "count": 84
+      },
+      {
+        "start": "2026-09-06",
+        "end": "2026-09-12",
+        "count": 4
+      },
+      {
+        "start": "2026-09-13",
+        "end": "2026-09-19",
+        "count": 9
+      },
+      {
+        "start": "2026-09-20",
+        "end": "2026-09-26",
+        "count": 2
+      },
+      {
+        "start": "2026-09-27",
+        "end": "2026-10-03",
+        "count": 15
+      },
+      {
+        "start": "2026-10-04",
+        "end": "2026-10-10",
+        "count": 0
+      },
+      {
+        "start": "2026-10-11",
+        "end": "2026-10-17",
+        "count": 0
+      },
+      {
+        "start": "2026-10-18",
+        "end": "2026-10-24",
+        "count": 0
+      },
+      {
+        "start": "2026-10-25",
+        "end": "2026-10-31",
+        "count": 9
+      },
+      {
+        "start": "2026-11-01",
+        "end": "2026-11-07",
+        "count": 3
+      },
+      {
+        "start": "2026-11-08",
+        "end": "2026-11-14",
+        "count": 10
+      },
+      {
+        "start": "2026-11-15",
+        "end": "2026-11-21",
+        "count": 0
+      },
+      {
+        "start": "2026-11-22",
+        "end": "2026-11-28",
+        "count": 0
+      },
+      {
+        "start": "2026-11-29",
+        "end": "2026-12-02",
+        "count": 0
+      }
+    ],
+    "days": [
+      {
+        "date": "2025-11-30",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2025-12-01",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2025-12-02",
+        "count": 16,
+        "level": 2
+      },
+      {
+        "date": "2025-12-03",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2025-12-04",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2025-12-05",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2025-12-06",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2025-12-07",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2025-12-08",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2025-12-09",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2025-12-10",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2025-12-11",
+        "count": 18,
+        "level": 2
+      },
+      {
+        "date": "2025-12-12",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2025-12-13",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2025-12-14",
+        "count": 14,
+        "level": 2
+      },
+      {
+        "date": "2025-12-15",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2025-12-16",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2025-12-17",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2025-12-18",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2025-12-19",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2025-12-20",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2025-12-21",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2025-12-22",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2025-12-23",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2025-12-24",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2025-12-25",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2025-12-26",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2025-12-27",
+        "count": 18,
+        "level": 2
+      },
+      {
+        "date": "2025-12-28",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2025-12-29",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2025-12-30",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2025-12-31",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-01-01",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-01-02",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-01-03",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-01-04",
+        "count": 17,
+        "level": 2
+      },
+      {
+        "date": "2026-01-05",
+        "count": 36,
+        "level": 4
+      },
+      {
+        "date": "2026-01-06",
+        "count": 35,
+        "level": 4
+      },
+      {
+        "date": "2026-01-07",
+        "count": 30,
+        "level": 4
+      },
+      {
+        "date": "2026-01-08",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-01-09",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-01-10",
+        "count": 16,
+        "level": 2
+      },
+      {
+        "date": "2026-01-11",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-01-12",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-01-13",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-01-14",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-01-15",
+        "count": 19,
+        "level": 3
+      },
+      {
+        "date": "2026-01-16",
+        "count": 16,
+        "level": 2
+      },
+      {
+        "date": "2026-01-17",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-01-18",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-01-19",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-01-20",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-01-21",
+        "count": 16,
+        "level": 2
+      },
+      {
+        "date": "2026-01-22",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-01-23",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-01-24",
+        "count": 17,
+        "level": 2
+      },
+      {
+        "date": "2026-01-25",
+        "count": 18,
+        "level": 2
+      },
+      {
+        "date": "2026-01-26",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-01-27",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-01-28",
+        "count": 14,
+        "level": 2
+      },
+      {
+        "date": "2026-01-29",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-01-30",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-01-31",
+        "count": 17,
+        "level": 2
+      },
+      {
+        "date": "2026-02-01",
+        "count": 18,
+        "level": 2
+      },
+      {
+        "date": "2026-02-02",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-02-03",
+        "count": 14,
+        "level": 2
+      },
+      {
+        "date": "2026-02-04",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2026-02-05",
+        "count": 18,
+        "level": 2
+      },
+      {
+        "date": "2026-02-06",
+        "count": 5,
+        "level": 1
+      },
+      {
+        "date": "2026-02-07",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-02-08",
+        "count": 14,
+        "level": 2
+      },
+      {
+        "date": "2026-02-09",
+        "count": 16,
+        "level": 2
+      },
+      {
+        "date": "2026-02-10",
+        "count": 37,
+        "level": 4
+      },
+      {
+        "date": "2026-02-11",
+        "count": 18,
+        "level": 2
+      },
+      {
+        "date": "2026-02-12",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-02-13",
+        "count": 18,
+        "level": 2
+      },
+      {
+        "date": "2026-02-14",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-02-15",
+        "count": 24,
+        "level": 3
+      },
+      {
+        "date": "2026-02-16",
+        "count": 22,
+        "level": 3
+      },
+      {
+        "date": "2026-02-17",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-02-18",
+        "count": 6,
+        "level": 1
+      },
+      {
+        "date": "2026-02-19",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2026-02-20",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-02-21",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-02-22",
+        "count": 5,
+        "level": 1
+      },
+      {
+        "date": "2026-02-23",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-02-24",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-02-25",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-02-26",
+        "count": 26,
+        "level": 3
+      },
+      {
+        "date": "2026-02-27",
+        "count": 17,
+        "level": 2
+      },
+      {
+        "date": "2026-02-28",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-03-01",
+        "count": 19,
+        "level": 3
+      },
+      {
+        "date": "2026-03-02",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-03-03",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-03-04",
+        "count": 14,
+        "level": 2
+      },
+      {
+        "date": "2026-03-05",
+        "count": 6,
+        "level": 1
+      },
+      {
+        "date": "2026-03-06",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-03-07",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-03-08",
+        "count": 25,
+        "level": 3
+      },
+      {
+        "date": "2026-03-09",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-03-10",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-03-11",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-03-12",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-03-13",
+        "count": 21,
+        "level": 3
+      },
+      {
+        "date": "2026-03-14",
+        "count": 17,
+        "level": 2
+      },
+      {
+        "date": "2026-03-15",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-03-16",
+        "count": 28,
+        "level": 4
+      },
+      {
+        "date": "2026-03-17",
+        "count": 22,
+        "level": 3
+      },
+      {
+        "date": "2026-03-18",
+        "count": 36,
+        "level": 4
+      },
+      {
+        "date": "2026-03-19",
+        "count": 5,
+        "level": 1
+      },
+      {
+        "date": "2026-03-20",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-03-21",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-03-22",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2026-03-23",
+        "count": 16,
+        "level": 2
+      },
+      {
+        "date": "2026-03-24",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-03-25",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-03-26",
+        "count": 14,
+        "level": 2
+      },
+      {
+        "date": "2026-03-27",
+        "count": 14,
+        "level": 2
+      },
+      {
+        "date": "2026-03-28",
+        "count": 17,
+        "level": 2
+      },
+      {
+        "date": "2026-03-29",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-03-30",
+        "count": 17,
+        "level": 2
+      },
+      {
+        "date": "2026-03-31",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-04-01",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2026-04-02",
+        "count": 21,
+        "level": 3
+      },
+      {
+        "date": "2026-04-03",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-04-04",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-04-05",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-04-06",
+        "count": 24,
+        "level": 3
+      },
+      {
+        "date": "2026-04-07",
+        "count": 38,
+        "level": 4
+      },
+      {
+        "date": "2026-04-08",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-04-09",
+        "count": 14,
+        "level": 2
+      },
+      {
+        "date": "2026-04-10",
+        "count": 16,
+        "level": 2
+      },
+      {
+        "date": "2026-04-11",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-04-12",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-04-13",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-04-14",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-04-15",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-04-16",
+        "count": 17,
+        "level": 2
+      },
+      {
+        "date": "2026-04-17",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2026-04-18",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-04-19",
+        "count": 18,
+        "level": 2
+      },
+      {
+        "date": "2026-04-20",
+        "count": 6,
+        "level": 1
+      },
+      {
+        "date": "2026-04-21",
+        "count": 5,
+        "level": 1
+      },
+      {
+        "date": "2026-04-22",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-04-23",
+        "count": 16,
+        "level": 2
+      },
+      {
+        "date": "2026-04-24",
+        "count": 18,
+        "level": 2
+      },
+      {
+        "date": "2026-04-25",
+        "count": 6,
+        "level": 1
+      },
+      {
+        "date": "2026-04-26",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-04-27",
+        "count": 5,
+        "level": 1
+      },
+      {
+        "date": "2026-04-28",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-04-29",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-04-30",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2026-05-01",
+        "count": 5,
+        "level": 1
+      },
+      {
+        "date": "2026-05-02",
+        "count": 5,
+        "level": 1
+      },
+      {
+        "date": "2026-05-03",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-05-04",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-05-05",
+        "count": 17,
+        "level": 2
+      },
+      {
+        "date": "2026-05-06",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-05-07",
+        "count": 6,
+        "level": 1
+      },
+      {
+        "date": "2026-05-08",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-05-09",
+        "count": 16,
+        "level": 2
+      },
+      {
+        "date": "2026-05-10",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-05-11",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2026-05-12",
+        "count": 14,
+        "level": 2
+      },
+      {
+        "date": "2026-05-13",
+        "count": 21,
+        "level": 3
+      },
+      {
+        "date": "2026-05-14",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-05-15",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-05-16",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-05-17",
+        "count": 6,
+        "level": 1
+      },
+      {
+        "date": "2026-05-18",
+        "count": 14,
+        "level": 2
+      },
+      {
+        "date": "2026-05-19",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-05-20",
+        "count": 16,
+        "level": 2
+      },
+      {
+        "date": "2026-05-21",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-05-22",
+        "count": 18,
+        "level": 2
+      },
+      {
+        "date": "2026-05-23",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-05-24",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2026-05-25",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-05-26",
+        "count": 17,
+        "level": 2
+      },
+      {
+        "date": "2026-05-27",
+        "count": 17,
+        "level": 2
+      },
+      {
+        "date": "2026-05-28",
+        "count": 17,
+        "level": 2
+      },
+      {
+        "date": "2026-05-29",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-05-30",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2026-05-31",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-06-01",
+        "count": 6,
+        "level": 1
+      },
+      {
+        "date": "2026-06-02",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-06-03",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-06-04",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-06-05",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-06-06",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-06-07",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2026-06-08",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-06-09",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-06-10",
+        "count": 6,
+        "level": 1
+      },
+      {
+        "date": "2026-06-11",
+        "count": 17,
+        "level": 2
+      },
+      {
+        "date": "2026-06-12",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-06-13",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-06-14",
+        "count": 5,
+        "level": 1
+      },
+      {
+        "date": "2026-06-15",
+        "count": 21,
+        "level": 3
+      },
+      {
+        "date": "2026-06-16",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-06-17",
+        "count": 20,
+        "level": 3
+      },
+      {
+        "date": "2026-06-18",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-06-19",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2026-06-20",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-06-21",
+        "count": 16,
+        "level": 2
+      },
+      {
+        "date": "2026-06-22",
+        "count": 17,
+        "level": 2
+      },
+      {
+        "date": "2026-06-23",
+        "count": 6,
+        "level": 1
+      },
+      {
+        "date": "2026-06-24",
+        "count": 16,
+        "level": 2
+      },
+      {
+        "date": "2026-06-25",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-06-26",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-06-27",
+        "count": 6,
+        "level": 1
+      },
+      {
+        "date": "2026-06-28",
+        "count": 14,
+        "level": 2
+      },
+      {
+        "date": "2026-06-29",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-06-30",
+        "count": 14,
+        "level": 2
+      },
+      {
+        "date": "2026-07-01",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-07-02",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-07-03",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-07-04",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-07-05",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-07-06",
+        "count": 16,
+        "level": 2
+      },
+      {
+        "date": "2026-07-07",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-07-08",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-07-09",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-07-10",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-07-11",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-07-12",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-07-13",
+        "count": 16,
+        "level": 2
+      },
+      {
+        "date": "2026-07-14",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-07-15",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-07-16",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-07-17",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-07-18",
+        "count": 14,
+        "level": 2
+      },
+      {
+        "date": "2026-07-19",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-07-20",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2026-07-21",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-07-22",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-07-23",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-07-24",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-07-25",
+        "count": 6,
+        "level": 1
+      },
+      {
+        "date": "2026-07-26",
+        "count": 5,
+        "level": 1
+      },
+      {
+        "date": "2026-07-27",
+        "count": 6,
+        "level": 1
+      },
+      {
+        "date": "2026-07-28",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-07-29",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-07-30",
+        "count": 13,
+        "level": 2
+      },
+      {
+        "date": "2026-07-31",
+        "count": 16,
+        "level": 2
+      },
+      {
+        "date": "2026-08-01",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-08-02",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-08-03",
+        "count": 18,
+        "level": 2
+      },
+      {
+        "date": "2026-08-04",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-08-05",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-08-06",
+        "count": 16,
+        "level": 2
+      },
+      {
+        "date": "2026-08-07",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-08-08",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-08-09",
+        "count": 19,
+        "level": 3
+      },
+      {
+        "date": "2026-08-10",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-08-11",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-08-12",
+        "count": 19,
+        "level": 3
+      },
+      {
+        "date": "2026-08-13",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-08-14",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-08-15",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-08-16",
+        "count": 12,
+        "level": 2
+      },
+      {
+        "date": "2026-08-17",
+        "count": 23,
+        "level": 3
+      },
+      {
+        "date": "2026-08-18",
+        "count": 14,
+        "level": 2
+      },
+      {
+        "date": "2026-08-19",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-08-20",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-08-21",
+        "count": 14,
+        "level": 2
+      },
+      {
+        "date": "2026-08-22",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-08-23",
+        "count": 6,
+        "level": 1
+      },
+      {
+        "date": "2026-08-24",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-08-25",
+        "count": 14,
+        "level": 2
+      },
+      {
+        "date": "2026-08-26",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-08-27",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-08-28",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-08-29",
+        "count": 11,
+        "level": 2
+      },
+      {
+        "date": "2026-08-30",
+        "count": 10,
+        "level": 2
+      },
+      {
+        "date": "2026-08-31",
+        "count": 40,
+        "level": 4
+      },
+      {
+        "date": "2026-09-01",
+        "count": 15,
+        "level": 2
+      },
+      {
+        "date": "2026-09-02",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-09-03",
+        "count": 6,
+        "level": 1
+      },
+      {
+        "date": "2026-09-04",
+        "count": 4,
+        "level": 1
+      },
+      {
+        "date": "2026-09-05",
+        "count": 1,
+        "level": 1
+      },
+      {
+        "date": "2026-09-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-08",
+        "count": 4,
+        "level": 1
+      },
+      {
+        "date": "2026-09-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-17",
+        "count": 9,
+        "level": 1
+      },
+      {
+        "date": "2026-09-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-21",
+        "count": 2,
+        "level": 1
+      },
+      {
+        "date": "2026-09-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-09-29",
+        "count": 4,
+        "level": 1
+      },
+      {
+        "date": "2026-09-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-01",
+        "count": 3,
+        "level": 1
+      },
+      {
+        "date": "2026-10-02",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-10-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-04",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-09",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-10",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-26",
+        "count": 7,
+        "level": 1
+      },
+      {
+        "date": "2026-10-27",
+        "count": 2,
+        "level": 1
+      },
+      {
+        "date": "2026-10-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-10-31",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-02",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-03",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-04",
+        "count": 3,
+        "level": 1
+      },
+      {
+        "date": "2026-11-05",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-06",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-07",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-08",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-09",
+        "count": 2,
+        "level": 1
+      },
+      {
+        "date": "2026-11-10",
+        "count": 8,
+        "level": 1
+      },
+      {
+        "date": "2026-11-11",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-12",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-13",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-14",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-15",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-16",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-17",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-18",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-19",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-20",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-21",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-22",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-23",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-24",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-25",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-26",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-27",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-28",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-29",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-11-30",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-01",
+        "count": 0,
+        "level": 0
+      },
+      {
+        "date": "2026-12-02",
+        "count": 0,
+        "level": 0
+      }
+    ]
+  },
+  "footprint": {
+    "publicRepos": 76,
+    "originalRepos": 52,
+    "languages": [
+      {
+        "name": "TypeScript",
+        "repos": 18,
+        "percent": 39.1
+      },
+      {
+        "name": "Python",
+        "repos": 10,
+        "percent": 21.7
+      },
+      {
+        "name": "JavaScript",
+        "repos": 7,
+        "percent": 15.2
+      },
+      {
+        "name": "Go",
+        "repos": 5,
+        "percent": 10.9
+      },
+      {
+        "name": "Svelte",
+        "repos": 1,
+        "percent": 2.2
+      },
+      {
+        "name": "C++",
+        "repos": 1,
+        "percent": 2.2
+      },
+      {
+        "name": "CSS",
+        "repos": 1,
+        "percent": 2.2
+      }
+    ]
+  }
+}
